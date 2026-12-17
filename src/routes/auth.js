@@ -105,7 +105,6 @@ const resetPasswordSchema = z.object({
 });
 
 const generateToken = (id, role) => {
-  console.log("[Auth] Generating JWT token with role:", role);
   return jwt.sign({ id, role }, process.env.JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRES_IN || "7d",
   });
@@ -170,7 +169,6 @@ router.post("/signup", async (req, res) => {
         role: user.role,
       },
     });
-    console.log("[Auth] Hybrid Signup OK — user id:", user._id, "mobile:", cleanMobile, "hasEmail:", Boolean(cleanEmail));
   } catch (err) {
     console.error("[Auth] signup error:", err.message);
     if (err.code === 11000) {
@@ -231,7 +229,6 @@ router.post("/login", loginLimiter, async (req, res) => {
         role: user.role,
       },
     });
-    console.log("[Auth] Login response sent for user role:", user.role);
   } catch (err) {
     console.error("[Auth] login error:", err.message);
     res.status(500).json({ message: "Server error during login" });
@@ -297,9 +294,6 @@ router.post("/google", async (req, res) => {
 
     const jwtToken = generateToken(user._id, user.role);
     const isProd = process.env.NODE_ENV === "production";
-    console.log(
-      `[Auth] Google login OK — user:${user._id} NODE_ENV:${process.env.NODE_ENV} secure:${isProd} sameSite:${isProd ? "none" : "lax"}`,
-    );
 
     res.cookie("token", jwtToken, {
       httpOnly: true,
@@ -319,7 +313,6 @@ router.post("/google", async (req, res) => {
         role: user.role,
       },
     });
-    console.log("[Auth] Google login response sent for user role:", user.role);
   } catch (err) {
     console.error("[Auth] Google login unexpected error:", err.message);
     res.status(500).json({ message: "Google login failed. Please try again." });
@@ -350,7 +343,6 @@ router.get("/me", require("../middleware/auth").protect, (req, res) => {
       role: u.role,
     },
   });
-  console.log("[Auth] /me endpoint returning user with role:", u.role);
 });
 
 // ── POST /api/auth/forgot-password ──────────────────────────────────────────

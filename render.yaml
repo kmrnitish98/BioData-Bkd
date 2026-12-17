@@ -17,8 +17,8 @@ services:
     region: singapore          # Closest to Bihar/UP/Jharkhand target audience
     plan: free                 # Upgrade to "starter" ($7/mo) to avoid cold starts
 
-    # Root directory of the backend relative to repo root
-    rootDir: backend
+    # Backend repository root already holds server.js and package.json
+    rootDir: .
 
     # Render runs this to install dependencies
     buildCommand: npm install

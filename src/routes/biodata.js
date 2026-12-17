@@ -253,7 +253,7 @@ router.get('/public', async (req, res) => {
         .sort({ createdAt: -1 })
         .skip(skip)
         .limit(limitNum)
-        .select('-preferences.contactPhone -preferences.contactEmail -preferences.contactName')
+        .select('-familyInfo -preferences.contactPhone -preferences.contactEmail -preferences.contactName')
         .lean(),
     ]);
 
@@ -304,7 +304,7 @@ router.get('/:id/preview', async (req, res) => {
   try {
     const biodata = await findBiodataByIdOrSlug(
       req.params.id,
-      '-preferences.contactPhone -preferences.contactEmail -preferences.contactName'
+      '-familyInfo -preferences.contactPhone -preferences.contactEmail -preferences.contactName'
     );
     if (!biodata) return res.status(404).json({ message: 'Biodata not found' });
 
@@ -407,12 +407,39 @@ router.post('/', protect, async (req, res) => {
     }
     personalInfo.caste = caste;
 
-    if (!educationInfo?.highestQualification) {
+    if (!educationInfo?.highestQualification || !String(educationInfo.highestQualification).trim()) {
       return res.status(400).json({ message: 'Highest qualification is required' });
     }
-    if (!preferences?.contactName || !preferences?.contactPhone) {
+    if (!preferences?.contactName || !String(preferences.contactName).trim() || !preferences?.contactPhone || !String(preferences.contactPhone).trim()) {
       return res.status(400).json({ message: 'Contact name and phone are required' });
     }
+    const cleanPhone = String(preferences.contactPhone).replace(/[\s\-()]/g, '');
+    if (!/^(?:\+?91|0)?[6-9]\d{9}$/.test(cleanPhone) && !/^\+?\d{7,15}$/.test(cleanPhone)) {
+      return res.status(400).json({ message: 'Please provide a valid contact phone number' });
+    }
+
+    if (personalInfo?.dob) {
+      const birth = new Date(personalInfo.dob);
+      if (isNaN(birth.getTime()) || birth > new Date()) {
+        return res.status(400).json({ message: 'Please provide a valid date of birth' });
+      }
+      const today = new Date();
+      let age = today.getFullYear() - birth.getFullYear();
+      const m = today.getMonth() - birth.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+      if (age < 18 || age > 100) {
+        return res.status(400).json({ message: 'Candidate age must be between 18 and 100 years' });
+      }
+    }
+
+    const ALLOWED_TEMPLATES = new Set([
+      'default', 'royal-gold', 'elegant-minimal', 'floral-wedding', 'modern-premium',
+      'RoyalMaharaja', 'ModernMinimal', 'FloralWedding', 'PremiumDark',
+      'TraditionalIndian', 'RoyalBlueDiamond', 'RoyalTexture', 'GaneshRoyal', 'ModernPro', 'OmClassic',
+    ]);
+    const safeTemplateId = typeof templateId === 'string' && ALLOWED_TEMPLATES.has(templateId.trim())
+      ? templateId.trim()
+      : 'default';
 
     const biodata = await Biodata.create({
       userId: req.user._id,
@@ -420,11 +447,11 @@ router.post('/', protect, async (req, res) => {
       educationInfo,
       familyInfo,
       preferences,
-      isPublic: Boolean(isPublic),
-      templateId: templateId || 'default',
-      photoURL: photoURL || '',
-      photoPublicId: photoPublicId || '',
-      photos: photos || [],
+      isPublic: isPublic === true,
+      templateId: safeTemplateId,
+      photoURL: typeof photoURL === 'string' ? photoURL : '',
+      photoPublicId: typeof photoPublicId === 'string' ? photoPublicId : '',
+      photos: Array.isArray(photos) ? photos.slice(0, 4) : [],
     });
 
     res.status(201).json(biodata);
@@ -443,7 +470,23 @@ router.patch('/:id', protect, async (req, res) => {
       return res.status(403).json({ message: 'Not authorized' });
     }
 
-    const { userId: _uid, createdAt: _ca, ...safeUpdate } = req.body;
+    const ALLOWED_PATCH_FIELDS = [
+      'personalInfo',
+      'educationInfo',
+      'familyInfo',
+      'preferences',
+      'isPublic',
+      'photoURL',
+      'photoPublicId',
+      'photos',
+      'templateId',
+    ];
+    const safeUpdate = {};
+    for (const key of ALLOWED_PATCH_FIELDS) {
+      if (Object.prototype.hasOwnProperty.call(req.body, key)) {
+        safeUpdate[key] = req.body[key];
+      }
+    }
 
     // Validate caste if personalInfo.caste is being updated
     if (safeUpdate.personalInfo && safeUpdate.personalInfo.caste !== undefined) {
@@ -452,13 +495,6 @@ router.patch('/:id', protect, async (req, res) => {
         return res.status(400).json({ message: 'Caste is required' });
       }
       safeUpdate.personalInfo.caste = caste;
-    }
-    if (safeUpdate['personalInfo.caste'] !== undefined) {
-      const caste = String(safeUpdate['personalInfo.caste'] || '').trim();
-      if (!caste) {
-        return res.status(400).json({ message: 'Caste is required' });
-      }
-      safeUpdate['personalInfo.caste'] = caste;
     }
 
     const updated = await Biodata.findByIdAndUpdate(

@@ -3,6 +3,7 @@ node_modules/
 # Environment variable files — NEVER commit secrets
 .env
 .env.*
+!.env.example
 .env.local
 .env.*.local
 

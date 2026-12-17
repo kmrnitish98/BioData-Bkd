@@ -2,9 +2,11 @@ const express = require('express');
 const User = require('../models/User');
 const Biodata = require('../models/Biodata');
 const ContactEnquiry = require('../models/ContactEnquiry');
+const Review = require('../models/Review');
 const { protect, adminProtect } = require('../middleware/auth');
 
 const router = express.Router();
+const escapeRegex = (str) => String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // All admin routes require auth + admin role
 router.use(protect, adminProtect);
@@ -61,8 +63,8 @@ router.get('/users', async (req, res) => {
 
     const query = search
       ? { $or: [
-          { name:  { $regex: search, $options: 'i' } },
-          { email: { $regex: search, $options: 'i' } },
+          { name:  { $regex: escapeRegex(search), $options: 'i' } },
+          { email: { $regex: escapeRegex(search), $options: 'i' } },
         ]}
       : {};
 
@@ -141,10 +143,11 @@ router.get('/biodatas', async (req, res) => {
     if (filter === 'private') query.isPublic = false;
 
     if (search) {
+      const safeSearch = escapeRegex(search);
       query.$or = [
-        { 'personalInfo.fullName': { $regex: search, $options: 'i' } },
-        { 'personalInfo.city':     { $regex: search, $options: 'i' } },
-        { 'personalInfo.religion': { $regex: search, $options: 'i' } },
+        { 'personalInfo.fullName': { $regex: safeSearch, $options: 'i' } },
+        { 'personalInfo.city':     { $regex: safeSearch, $options: 'i' } },
+        { 'personalInfo.religion': { $regex: safeSearch, $options: 'i' } },
       ];
     }
 
@@ -236,11 +239,12 @@ router.get('/enquiries', async (req, res) => {
     }
 
     if (search) {
+      const safeSearch = escapeRegex(search);
       filter.$or = [
-        { name:    { $regex: search, $options: 'i' } },
-        { email:   { $regex: search, $options: 'i' } },
-        { subject: { $regex: search, $options: 'i' } },
-        { message: { $regex: search, $options: 'i' } },
+        { name:    { $regex: safeSearch, $options: 'i' } },
+        { email:   { $regex: safeSearch, $options: 'i' } },
+        { subject: { $regex: safeSearch, $options: 'i' } },
+        { message: { $regex: safeSearch, $options: 'i' } },
       ];
     }
 
@@ -332,6 +336,55 @@ router.delete('/enquiries/:id', async (req, res) => {
   } catch (err) {
     console.error('[Admin] enquiry delete error:', err.message);
     res.status(500).json({ message: 'Failed to delete enquiry' });
+  }
+});
+
+// ── GET /api/admin/reviews ─ list reviews for moderation ────────────────────
+router.get('/reviews', async (req, res) => {
+  try {
+    const status = req.query.status?.trim();
+    const filter = ['pending', 'approved', 'rejected'].includes(status) ? { status } : {};
+    const reviews = await Review.find(filter)
+      .sort({ createdAt: -1 })
+      .limit(100)
+      .select('displayName message status consent emailVerified approvedAt createdAt')
+      .lean();
+    res.json({ reviews });
+  } catch (err) {
+    console.error('[Admin] reviews list error:', err.message);
+    res.status(500).json({ message: 'Failed to fetch reviews' });
+  }
+});
+
+// ── PATCH /api/admin/reviews/:id/status ─ approve or reject a review ────────
+router.patch('/reviews/:id/status', async (req, res) => {
+  try {
+    const { status } = req.body;
+    if (!['pending', 'approved', 'rejected'].includes(status)) {
+      return res.status(400).json({ message: 'Status must be pending, approved, or rejected' });
+    }
+    const update = {
+      status,
+      approvedAt: status === 'approved' ? new Date() : null,
+    };
+    const review = await Review.findByIdAndUpdate(req.params.id, { $set: update }, { new: true });
+    if (!review) return res.status(404).json({ message: 'Review not found' });
+    res.json({ success: true, review });
+  } catch (err) {
+    console.error('[Admin] review status error:', err.message);
+    res.status(500).json({ message: 'Failed to update review' });
+  }
+});
+
+// ── DELETE /api/admin/reviews/:id ─ delete review ───────────────────────────
+router.delete('/reviews/:id', async (req, res) => {
+  try {
+    const review = await Review.findByIdAndDelete(req.params.id);
+    if (!review) return res.status(404).json({ message: 'Review not found' });
+    res.json({ success: true, message: 'Review deleted' });
+  } catch (err) {
+    console.error('[Admin] review delete error:', err.message);
+    res.status(500).json({ message: 'Failed to delete review' });
   }
 });
 

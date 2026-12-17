@@ -3,13 +3,14 @@ const { z } = require('zod');
 const rateLimit = require('express-rate-limit');
 const ContactEnquiry = require('../models/ContactEnquiry');
 const { sendEmail, getContactEnquiryNotificationHtml } = require('../utils/sendEmail');
+const { verifyAndConsumeOtp } = require('./trust');
 
 const router = express.Router();
 
-// ── Rate limiter: max 5 submissions per 15 minutes per IP ────────────────────
+// ── Rate limiter: max 10 submissions per 15 minutes per IP ────────────────────
 const contactLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 10,
+  max: process.env.NODE_ENV === 'production' ? 10 : 50,
   standardHeaders: true,
   legacyHeaders: false,
   message: {
@@ -45,12 +46,20 @@ const contactSchema = z.object({
     .trim()
     .min(10, 'Message must be at least 10 characters')
     .max(3000, 'Message cannot exceed 3000 characters'),
+  verificationId: z
+    .string({ required_error: 'Email verification is required' })
+    .trim()
+    .min(1, 'Email verification is required'),
+  code: z
+    .string({ required_error: '6-digit verification code is required' })
+    .trim()
+    .regex(/^\d{6}$/, 'Verification code must be 6 digits'),
   // Honeypot fields for anti-spam bots
   website: z.string().optional(),
   honeypot: z.string().optional(),
 });
 
-// ── POST /api/contact ─ Submit contact enquiry ──────────────────────────────
+// ── POST /api/contact ─ Submit contact enquiry (OTP verified) ───────────────
 router.post('/', contactLimiter, async (req, res) => {
   try {
     const parseResult = contactSchema.safeParse(req.body);
@@ -62,7 +71,7 @@ router.post('/', contactLimiter, async (req, res) => {
       return res.status(400).json({ message: errorMsg, errors: fieldErrors });
     }
 
-    const { name, email, phone, subject, message, website, honeypot } = parseResult.data;
+    const { name, email, phone, subject, message, verificationId, code, website, honeypot } = parseResult.data;
 
     // Spam honeypot detection: bots fill hidden inputs
     if (website || honeypot) {
@@ -74,6 +83,17 @@ router.post('/', contactLimiter, async (req, res) => {
     }
 
     const normalizedEmail = email.toLowerCase().trim();
+
+    // Enforce server-side email OTP verification
+    const verification = await verifyAndConsumeOtp({
+      id: verificationId,
+      email: normalizedEmail,
+      mode: 'contact',
+      code,
+    });
+    if (!verification.ok) {
+      return res.status(verification.status).json({ message: verification.message });
+    }
 
     // Prevent duplicate rapid submissions (same email, subject & message in last 60 seconds)
     const recentDuplicate = await ContactEnquiry.findOne({

@@ -1,3 +1,4 @@
+const fs = require("fs");
 const nodemailer = require("nodemailer");
 
 /**
@@ -47,10 +48,21 @@ const createTransporter = () => {
 };
 
 /**
- * Sends an email using Nodemailer
+ * Sends an email using Nodemailer (or a local test sink outside production when configured)
  * @param {{ email: string, subject: string, message?: string, html?: string }} options
  */
 const sendEmail = async (options) => {
+  if (process.env.NODE_ENV !== "production" && process.env.EMAIL_TEST_SINK_FILE) {
+    const entry = JSON.stringify({
+      to: options.email,
+      subject: options.subject,
+      text: options.message || "",
+      ts: new Date().toISOString(),
+    });
+    fs.appendFileSync(process.env.EMAIL_TEST_SINK_FILE, entry + "\n", "utf8");
+    return { messageId: `mock-${Date.now()}`, accepted: [options.email] };
+  }
+
   try {
     const transporter = createTransporter();
 
@@ -296,7 +308,52 @@ const getContactEnquiryNotificationHtml = ({
 </html>`;
 };
 
+const getOtpVerificationHtml = ({ code, mode = "help" }) => {
+  const safeCode = escapeHtml(code);
+  const label =
+    mode === "review"
+      ? "submit your review on AGUAA"
+      : mode === "contact"
+      ? "send your contact enquiry to AGUAA"
+      : "send your support question to AGUAA";
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGUAA Verification Code</title>
+</head>
+<body style="margin:0;padding:0;background:#1a060e;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#fff8ee;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:32px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" style="max-width:480px;background:#2b0a17;border:1px solid #8a6434;border-radius:16px;padding:28px;">
+          <tr>
+            <td align="center">
+              <p style="margin:0 0 8px;color:#f3cb78;font-size:12px;letter-spacing:2px;text-transform:uppercase;">AGUAA</p>
+              <h1 style="margin:0 0 14px;font-size:22px;color:#ffffff;">Email Verification Code</h1>
+              <p style="margin:0 0 20px;color:#f2dfda;font-size:14px;line-height:1.6;">
+                Use the 6-digit code below to ${label}. This code is valid for 10 minutes and can only be used once.
+              </p>
+              <div style="display:inline-block;padding:14px 26px;border-radius:12px;background:#140309;border:1px solid #d4a017;color:#ffde8a;font-size:28px;font-weight:700;letter-spacing:6px;">
+                ${safeCode}
+              </div>
+              <p style="margin:20px 0 0;color:#cbb3b8;font-size:12px;">
+                If you did not request this code, you can safely ignore this email.
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+};
+
 module.exports = sendEmail;
 module.exports.sendEmail = sendEmail;
 module.exports.getPasswordResetHtml = getPasswordResetHtml;
 module.exports.getContactEnquiryNotificationHtml = getContactEnquiryNotificationHtml;
+module.exports.getOtpVerificationHtml = getOtpVerificationHtml;

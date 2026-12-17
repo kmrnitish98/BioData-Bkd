@@ -11,7 +11,7 @@ const biodataSchema = new mongoose.Schema(
     },
     isPublic: {
       type: Boolean,
-      default: true,
+      default: false,
       index: true,
     },
     shortId: {
