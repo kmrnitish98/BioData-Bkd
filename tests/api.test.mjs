@@ -235,4 +235,169 @@ describe('AGUAA Backend API Integration Suite (Isolated Local DB)', () => {
     });
     assert.equal(reuseRes.status, 400);
   });
+
+  it('enforces blog publication, admin authorization, XSS sanitization, scheduling, slug redirect & categories', async () => {
+    const User = require('../src/models/User');
+    const Blog = require('../src/models/Blog');
+    const { seedStarterBlogs } = require('../src/seeds/starterBlogs');
+
+    // Seed 9 starter articles cleanly in test DB
+    await seedStarterBlogs(Blog, { defaultStatus: 'published' });
+
+    // Create normal user + admin user in isolated DB
+    await User.create({
+      name: 'Blog Reader',
+      mobile: '9876543001',
+      email: 'reader@example.com',
+      password: 'Password123!',
+      isVerified: true,
+    });
+    await User.create({
+      name: 'Blog Admin',
+      mobile: '9876543002',
+      email: 'blogadmin@example.com',
+      password: 'Password123!',
+      role: 'admin',
+      isVerified: true,
+    });
+
+    const readerLogin = await fetch(`${baseUrl}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'reader@example.com', password: 'Password123!' }),
+    });
+    const readerCookie = (readerLogin.headers.get('set-cookie') || '').split(';')[0];
+
+    const adminLogin = await fetch(`${baseUrl}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'blogadmin@example.com', password: 'Password123!' }),
+    });
+    const adminCookie = (adminLogin.headers.get('set-cookie') || '').split(';')[0];
+
+    // Non-admin rejected from admin blog routes (403)
+    const unauthAdmin = await fetch(`${baseUrl}/api/admin/blogs`, {
+      headers: { Cookie: readerCookie },
+    });
+    assert.equal(unauthAdmin.status, 403);
+
+    // Public listing returns published articles, Hindi language filter works, categories work
+    const listRes = await fetch(`${baseUrl}/api/blogs?page=1&limit=9`).then((r) => r.json());
+    assert.equal(listRes.pagination.totalArticles, 9);
+    assert.equal(listRes.blogs[0].createdBy, undefined);
+
+    const hiRes = await fetch(`${baseUrl}/api/blogs?language=hi`).then((r) => r.json());
+    assert.equal(hiRes.blogs.length, 3);
+
+    const featRes = await fetch(`${baseUrl}/api/blogs/featured`).then((r) => r.json());
+    assert.equal(featRes.blog.slug, 'marriage-biodata-format-for-boys');
+
+    // Admin creates draft with unsafe script -> sanitized & hidden from public API
+    const createDraftRes = await fetch(`${baseUrl}/api/admin/blogs`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: adminCookie },
+      body: JSON.stringify({
+        title: 'Test Draft Safety Article',
+        slug: 'test-draft-safety',
+        excerpt: 'Testing rich HTML sanitization and draft privacy enforcement.',
+        content: '<h2>Safe Heading</h2><p onclick="alert(1)">Clean text</p><script>evil()</script>',
+        category: 'matrimonial',
+        language: 'en',
+        status: 'draft',
+      }),
+    });
+    assert.equal(createDraftRes.status, 201);
+    const { blog: draftDoc } = await createDraftRes.json();
+    assert.ok(!draftDoc.content.includes('<script>'));
+    assert.ok(!draftDoc.content.includes('onclick'));
+
+    const publicDraftCheck = await fetch(`${baseUrl}/api/blogs/test-draft-safety`);
+    assert.equal(publicDraftCheck.status, 404);
+
+    // Future scheduled article stays hidden publicly
+    const futureDate = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+    const schedFutureRes = await fetch(`${baseUrl}/api/admin/blogs`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: adminCookie },
+      body: JSON.stringify({
+        title: 'Future Scheduled Guide',
+        slug: 'future-scheduled-guide',
+        excerpt: 'Scheduled for tomorrow so not visible publicly today.',
+        content: '<h2>Upcoming</h2><p>Visible tomorrow.</p>',
+        category: 'biodata-guides',
+        language: 'en',
+        status: 'scheduled',
+        scheduledAt: futureDate,
+      }),
+    });
+    assert.equal(schedFutureRes.status, 201);
+    const futureCheck = await fetch(`${baseUrl}/api/blogs/future-scheduled-guide`);
+    assert.equal(futureCheck.status, 404);
+
+    // Due scheduled article auto-publishes & renders publicly
+    const pastDate = new Date(Date.now() - 60 * 1000).toISOString();
+    const schedDueRes = await fetch(`${baseUrl}/api/admin/blogs`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: adminCookie },
+      body: JSON.stringify({
+        title: 'Due Scheduled Guide',
+        slug: 'due-scheduled-guide',
+        excerpt: 'Scheduled in the past minute so server immediately publishes it.',
+        content: '<h2>Due Now</h2><p>Live immediately.</p>',
+        category: 'biodata-guides',
+        language: 'en',
+        status: 'scheduled',
+        scheduledAt: pastDate,
+      }),
+    });
+    assert.equal(schedDueRes.status, 201);
+    const dueCheck = await fetch(`${baseUrl}/api/blogs/due-scheduled-guide`);
+    assert.equal(dueCheck.status, 200);
+
+    // Admin publishes draft -> public 200, renames slug -> old slug returns 301 redirectTo, archives -> 404
+    const pubRes = await fetch(`${baseUrl}/api/admin/blogs/${draftDoc._id}/publish`, {
+      method: 'PATCH',
+      headers: { Cookie: adminCookie },
+    });
+    assert.equal(pubRes.status, 200);
+
+    const pubCheck = await fetch(`${baseUrl}/api/blogs/test-draft-safety`);
+    assert.equal(pubCheck.status, 200);
+
+    const renameRes = await fetch(`${baseUrl}/api/admin/blogs/${draftDoc._id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', Cookie: adminCookie },
+      body: JSON.stringify({ slug: 'test-renamed-safety' }),
+    });
+    assert.equal(renameRes.status, 200);
+
+    const oldSlugCheck = await fetch(`${baseUrl}/api/blogs/test-draft-safety`);
+    assert.equal(oldSlugCheck.status, 301);
+    const redirectPayload = await oldSlugCheck.json();
+    assert.equal(redirectPayload.redirectTo, 'test-renamed-safety');
+
+    const archiveRes = await fetch(`${baseUrl}/api/admin/blogs/${draftDoc._id}/archive`, {
+      method: 'PATCH',
+      headers: { Cookie: adminCookie },
+    });
+    assert.equal(archiveRes.status, 200);
+
+    const archivedPublicCheck = await fetch(`${baseUrl}/api/blogs/test-renamed-safety`);
+    assert.equal(archivedPublicCheck.status, 404);
+
+    // Duplicate & delete cleanup
+    const dupRes = await fetch(`${baseUrl}/api/admin/blogs/${draftDoc._id}/duplicate`, {
+      method: 'POST',
+      headers: { Cookie: adminCookie },
+    });
+    assert.equal(dupRes.status, 201);
+    const { blog: dupDoc } = await dupRes.json();
+    assert.equal(dupDoc.status, 'draft');
+
+    const delRes = await fetch(`${baseUrl}/api/admin/blogs/${dupDoc._id}`, {
+      method: 'DELETE',
+      headers: { Cookie: adminCookie },
+    });
+    assert.equal(delRes.status, 200);
+  });
 });

@@ -74,6 +74,8 @@ const authLimiter = rateLimit({
 app.use('/api/auth', authLimiter, require('./routes/auth'));
 app.use('/api/biodata', require('./routes/biodata'));
 app.use('/api/biodata-requests', require('./routes/biodataRequests'));
+app.use('/api/blogs', require('./routes/blog'));
+app.use('/api/admin/blogs', require('./routes/adminBlog'));
 app.use('/api/admin', require('./routes/admin'));
 app.use('/api/contact', require('./routes/contact'));
 app.use('/api/trust', require('./routes/trust'));
