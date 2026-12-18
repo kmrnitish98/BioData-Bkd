@@ -3,8 +3,11 @@ const crypto = require('crypto');
 const rateLimit = require('express-rate-limit');
 const { z } = require('zod');
 const TrustOtp = require('../models/TrustOtp');
-const Review = require('../models/Review');
 const ContactEnquiry = require('../models/ContactEnquiry');
+const {
+  getPublicReviews,
+  createVerifiedPendingReview,
+} = require('../services/reviewService');
 const {
   sendEmail,
   getOtpVerificationHtml,
@@ -59,6 +62,8 @@ const submitSchema = z.object({
   message: z.string().trim().min(5, 'Message must be at least 5 characters').max(1500),
   displayName: z.string().trim().max(40).optional(),
   consent: z.union([z.boolean(), z.string()]).optional(),
+  publicationConsent: z.union([z.boolean(), z.string()]).optional(),
+  rating: z.union([z.number(), z.string(), z.null()]).optional(),
   topic: z.string().trim().max(40).optional(),
   language: z.string().trim().max(20).optional(),
 });
@@ -122,20 +127,15 @@ async function verifyAndConsumeOtp({ id, email, mode, code }) {
   return { ok: true, otpRecord: consumed };
 }
 
-// ── GET /api/trust/reviews ─ Approved public testimonials (max 3, never expose email)
+// ── GET /api/trust/reviews ─ Approved public testimonials (max 15, never expose email)
 router.get('/reviews', async (req, res) => {
   try {
     res.setHeader('Cache-Control', 'no-store, max-age=0');
-    const reviews = await Review.find({ status: 'approved', consent: true, emailVerified: true })
-      .sort({ approvedAt: -1, createdAt: -1 })
-      .limit(3)
-      .select('displayName message createdAt -_id')
-      .lean();
-
-    res.json(reviews);
+    const result = await getPublicReviews();
+    return res.json(result);
   } catch (err) {
     console.error('[Trust] fetch reviews error:', err.message);
-    res.status(500).json({ message: 'Failed to load reviews' });
+    return res.status(500).json({ message: 'Failed to load reviews' });
   }
 });
 
@@ -214,7 +214,14 @@ router.post('/submit', submitLimiter, async (req, res) => {
 
     if (mode === 'review') {
       const displayName = (parsed.data.displayName || '').trim();
-      const consent = parsed.data.consent === true || parsed.data.consent === 'on' || parsed.data.consent === 'true';
+      const consent =
+        parsed.data.consent === true ||
+        parsed.data.consent === 'on' ||
+        parsed.data.consent === 'true' ||
+        parsed.data.publicationConsent === true ||
+        parsed.data.publicationConsent === 'on' ||
+        parsed.data.publicationConsent === 'true';
+
       if (!displayName) {
         return res.status(400).json({ message: 'Enter a public display name.' });
       }
@@ -224,6 +231,13 @@ router.post('/submit', submitLimiter, async (req, res) => {
       if (!consent) {
         return res.status(400).json({ message: 'Publication consent is required.' });
       }
+      const rawRating = parsed.data.rating;
+      if (rawRating !== undefined && rawRating !== null && rawRating !== '') {
+        const num = Number(rawRating);
+        if (!Number.isInteger(num) || num < 1 || num > 5) {
+          return res.status(400).json({ message: 'Star rating must be between 1 and 5.' });
+        }
+      }
     }
 
     const verification = await verifyAndConsumeOtp({ id, email, mode, code });
@@ -232,26 +246,19 @@ router.post('/submit', submitLimiter, async (req, res) => {
     }
 
     if (mode === 'review') {
-      const displayName = parsed.data.displayName.trim();
-      const duplicate = await Review.findOne({
+      const { review, duplicate } = await createVerifiedPendingReview({
+        displayName: parsed.data.displayName,
         email,
         message,
-        createdAt: { $gte: new Date(Date.now() - 60 * 1000) },
-      });
-      if (duplicate) {
-        return res.status(200).json({ ok: true, id: duplicate._id });
-      }
-
-      const review = await Review.create({
-        displayName,
-        email,
-        message,
-        consent: true,
-        emailVerified: true,
-        status: 'pending',
+        rating: parsed.data.rating,
       });
 
-      return res.status(201).json({ ok: true, id: review._id });
+      return res.status(duplicate ? 200 : 201).json({
+        ok: true,
+        id: review._id,
+        status: review.status,
+        duplicate,
+      });
     }
 
     // mode === 'help'
@@ -304,6 +311,7 @@ router.post('/submit', submitLimiter, async (req, res) => {
           submissionTime,
           enquiryId: enquiry._id,
         }),
+        replyTo: enquiry.email,
       });
     } catch (mailErr) {
       console.warn('[Trust] Help admin email note:', mailErr.message);

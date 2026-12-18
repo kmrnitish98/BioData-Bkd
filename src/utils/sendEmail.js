@@ -1,89 +1,11 @@
-const fs = require("fs");
-const nodemailer = require("nodemailer");
+const { sendMail, resolveEmailProvider } = require("../services/email/emailService");
 
 /**
- * Creates and returns configured Nodemailer transporter with connection timeouts
+ * Dispatches a transactional email through the centralized email provider service
+ * (Resend HTTPS API in production, Gmail/SMTP locally, or non-prod test sink).
+ * @param {{ email: string, subject: string, message?: string, html?: string, replyTo?: string }} options
  */
-const createTransporter = () => {
-  const user = process.env.EMAIL_USER;
-  const rawPass = process.env.EMAIL_PASS;
-
-  if (!user || !rawPass) {
-    const err = new Error("Email service configuration missing: EMAIL_USER or EMAIL_PASS environment variable is not defined");
-    err.code = "EMAIL_CONFIG_MISSING";
-    throw err;
-  }
-
-  // Google App Passwords are 16 characters often copied with spaces (e.g. "abcd efgh ijkl mnop")
-  const cleanPass = rawPass.replace(/\s+/g, "");
-  const host = process.env.EMAIL_HOST || "smtp.gmail.com";
-  const port = Number(process.env.EMAIL_PORT) || 587;
-  const isGmail = host.includes("gmail") || process.env.EMAIL_SERVICE === "gmail";
-
-  const baseConfig = isGmail
-    ? {
-        service: "gmail",
-        auth: {
-          user,
-          pass: cleanPass,
-        },
-        connectionTimeout: 10000, // 10 seconds
-        greetingTimeout: 10000,   // 10 seconds
-        socketTimeout: 15000,     // 15 seconds
-      }
-    : {
-        host,
-        port,
-        secure: process.env.EMAIL_SECURE === "true" || port === 465,
-        auth: {
-          user,
-          pass: cleanPass,
-        },
-        connectionTimeout: 10000,
-        greetingTimeout: 10000,
-        socketTimeout: 15000,
-      };
-
-  return nodemailer.createTransport(baseConfig);
-};
-
-/**
- * Sends an email using Nodemailer (or a local test sink outside production when configured)
- * @param {{ email: string, subject: string, message?: string, html?: string }} options
- */
-const sendEmail = async (options) => {
-  if (process.env.NODE_ENV !== "production" && process.env.EMAIL_TEST_SINK_FILE) {
-    const entry = JSON.stringify({
-      to: options.email,
-      subject: options.subject,
-      text: options.message || "",
-      ts: new Date().toISOString(),
-    });
-    fs.appendFileSync(process.env.EMAIL_TEST_SINK_FILE, entry + "\n", "utf8");
-    return { messageId: `mock-${Date.now()}`, accepted: [options.email] };
-  }
-
-  try {
-    const transporter = createTransporter();
-
-    const fromName = process.env.FROM_NAME || "Aguaa";
-    const fromEmail = process.env.FROM_EMAIL || process.env.EMAIL_USER;
-
-    const message = {
-      from: `"${fromName}" <${fromEmail}>`,
-      to: options.email,
-      subject: options.subject,
-      text: options.message,
-      html: options.html || undefined,
-    };
-
-    const info = await transporter.sendMail(message);
-    return info;
-  } catch (error) {
-    console.error("[Email] Delivery error:", error.message);
-    throw error;
-  }
-};
+const sendEmail = async (options) => sendMail(options);
 
 /**
  * Generates an elegant, responsive HTML email template for password reset
@@ -354,6 +276,7 @@ const getOtpVerificationHtml = ({ code, mode = "help" }) => {
 
 module.exports = sendEmail;
 module.exports.sendEmail = sendEmail;
+module.exports.resolveEmailProvider = resolveEmailProvider;
 module.exports.getPasswordResetHtml = getPasswordResetHtml;
 module.exports.getContactEnquiryNotificationHtml = getContactEnquiryNotificationHtml;
 module.exports.getOtpVerificationHtml = getOtpVerificationHtml;

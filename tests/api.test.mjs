@@ -400,4 +400,95 @@ describe('AGUAA Backend API Integration Suite (Isolated Local DB)', () => {
     });
     assert.equal(delRes.status, 200);
   });
+
+  it('delivers Review OTP, Help OTP, and Password Reset emails via centralized sendEmail pipeline', async () => {
+    // 1. Help OTP + submission -> triggers OTP email + admin notification email
+    const helpCodeRes = await fetch(`${baseUrl}/api/trust/code`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'help.family@example.com', mode: 'help' }),
+    });
+    assert.equal(helpCodeRes.status, 200);
+    const helpCodeBody = await helpCodeRes.json();
+    const helpOtp = extractOtp('help.family@example.com');
+    assert.match(helpOtp, /^\d{6}$/);
+
+    // Invalid OTP attempt increments attempts, wrong code stays 400
+    const badHelp = await fetch(`${baseUrl}/api/trust/submit`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: helpCodeBody.id,
+        email: 'help.family@example.com',
+        mode: 'help',
+        code: '000000',
+        topic: 'PDF Download',
+        language: 'Hindi',
+        message: 'PDF download helper check.',
+      }),
+    });
+    assert.equal(badHelp.status, 400);
+
+    const okHelp = await fetch(`${baseUrl}/api/trust/submit`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: helpCodeBody.id,
+        email: 'help.family@example.com',
+        mode: 'help',
+        code: helpOtp,
+        topic: 'PDF Download',
+        language: 'Hindi',
+        message: 'PDF download helper check.',
+      }),
+    });
+    assert.equal(okHelp.status, 201);
+
+    // 2. Review OTP + pending moderation submission
+    const reviewCodeRes = await fetch(`${baseUrl}/api/trust/code`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'reviewer@example.com', mode: 'review' }),
+    });
+    assert.equal(reviewCodeRes.status, 200);
+    const reviewCodeBody = await reviewCodeRes.json();
+    const reviewOtp = extractOtp('reviewer@example.com');
+    assert.match(reviewOtp, /^\d{6}$/);
+
+    const okReview = await fetch(`${baseUrl}/api/trust/submit`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: reviewCodeBody.id,
+        email: 'reviewer@example.com',
+        mode: 'review',
+        code: reviewOtp,
+        displayName: 'Ananya',
+        consent: true,
+        message: 'Very easy to create our family biodata PDF.',
+      }),
+    });
+    assert.equal(okReview.status, 201);
+
+    // 3. Password recovery sends reset link and allows password reset
+    const forgotRes = await fetch(`${baseUrl}/api/auth/forgot-password`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'reader@example.com' }),
+    });
+    assert.equal(forgotRes.status, 200);
+
+    const sinkLines = fs
+      .readFileSync(sinkFile, 'utf8')
+      .trim()
+      .split(/\r?\n/)
+      .filter(Boolean)
+      .map((l) => JSON.parse(l));
+    const resetEntry = sinkLines.find(
+      (entry) => entry.to === 'reader@example.com' && entry.subject.includes('Password Reset')
+    );
+    assert.ok(resetEntry);
+    const tokenMatch = resetEntry.text.match(/token=([a-f0-9]+)/);
+    assert.ok(tokenMatch && tokenMatch[1]);
+  });
 });

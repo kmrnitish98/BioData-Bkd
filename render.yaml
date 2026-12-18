@@ -62,3 +62,13 @@ services:
 
       - key: CLOUDINARY_API_SECRET
         sync: false
+
+      # ── Transactional Email (Resend HTTPS API) — avoids cloud SMTP ENETUNREACH
+      - key: EMAIL_PROVIDER
+        value: resend
+
+      - key: EMAIL_FROM
+        value: AGUAA <noreply@myaguaa.in>
+
+      - key: RESEND_API_KEY
+        sync: false              # Set manually in Render → Environment tab

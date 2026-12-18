@@ -2,7 +2,6 @@ const express = require('express');
 const User = require('../models/User');
 const Biodata = require('../models/Biodata');
 const ContactEnquiry = require('../models/ContactEnquiry');
-const Review = require('../models/Review');
 const { protect, adminProtect } = require('../middleware/auth');
 
 const router = express.Router();
@@ -336,55 +335,6 @@ router.delete('/enquiries/:id', async (req, res) => {
   } catch (err) {
     console.error('[Admin] enquiry delete error:', err.message);
     res.status(500).json({ message: 'Failed to delete enquiry' });
-  }
-});
-
-// ── GET /api/admin/reviews ─ list reviews for moderation ────────────────────
-router.get('/reviews', async (req, res) => {
-  try {
-    const status = req.query.status?.trim();
-    const filter = ['pending', 'approved', 'rejected'].includes(status) ? { status } : {};
-    const reviews = await Review.find(filter)
-      .sort({ createdAt: -1 })
-      .limit(100)
-      .select('displayName message status consent emailVerified approvedAt createdAt')
-      .lean();
-    res.json({ reviews });
-  } catch (err) {
-    console.error('[Admin] reviews list error:', err.message);
-    res.status(500).json({ message: 'Failed to fetch reviews' });
-  }
-});
-
-// ── PATCH /api/admin/reviews/:id/status ─ approve or reject a review ────────
-router.patch('/reviews/:id/status', async (req, res) => {
-  try {
-    const { status } = req.body;
-    if (!['pending', 'approved', 'rejected'].includes(status)) {
-      return res.status(400).json({ message: 'Status must be pending, approved, or rejected' });
-    }
-    const update = {
-      status,
-      approvedAt: status === 'approved' ? new Date() : null,
-    };
-    const review = await Review.findByIdAndUpdate(req.params.id, { $set: update }, { new: true });
-    if (!review) return res.status(404).json({ message: 'Review not found' });
-    res.json({ success: true, review });
-  } catch (err) {
-    console.error('[Admin] review status error:', err.message);
-    res.status(500).json({ message: 'Failed to update review' });
-  }
-});
-
-// ── DELETE /api/admin/reviews/:id ─ delete review ───────────────────────────
-router.delete('/reviews/:id', async (req, res) => {
-  try {
-    const review = await Review.findByIdAndDelete(req.params.id);
-    if (!review) return res.status(404).json({ message: 'Review not found' });
-    res.json({ success: true, message: 'Review deleted' });
-  } catch (err) {
-    console.error('[Admin] review delete error:', err.message);
-    res.status(500).json({ message: 'Failed to delete review' });
   }
 });
 

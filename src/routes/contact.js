@@ -157,6 +157,7 @@ router.post('/', contactLimiter, async (req, res) => {
         subject: `[Aguaa Contact] ${enquiry.subject} — ${enquiry.name}`,
         message: plainText,
         html,
+        replyTo: enquiry.email,
       });
 
       console.log(`[Contact] Notification email sent to ${adminEmailRecipient} for enquiry ${enquiry._id}`);
