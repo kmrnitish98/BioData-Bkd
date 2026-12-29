@@ -117,18 +117,29 @@ const getContactEnquiryNotificationHtml = ({
   email,
   phone,
   subject,
+  topic,
+  preferredLanguage,
+  source,
+  emailVerified,
   message,
   submissionTime,
   enquiryId,
+  referenceId,
 }) => {
   const currentYear = new Date().getFullYear();
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
   const safePhone = escapeHtml(phone || "Not provided");
-  const safeSubject = escapeHtml(subject);
+  const safeSubject = escapeHtml(topic || subject);
+  const safeLang = escapeHtml(preferredLanguage || "English");
+  const safeSource = escapeHtml(source || "Contact Page");
   const safeMessage = escapeHtml(message).replace(/\n/g, "<br/>");
   const safeTime = escapeHtml(submissionTime);
+  const safeRef = referenceId ? escapeHtml(String(referenceId)) : "";
   const safeId = enquiryId ? escapeHtml(String(enquiryId)) : "";
+  const verifiedBadge = emailVerified
+    ? ' <span style="display:inline-block;margin-left:6px;padding:1px 7px;border-radius:10px;background:#14532d;color:#bbf7d0;font-size:10px;font-weight:700;">VERIFIED</span>'
+    : "";
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -168,7 +179,7 @@ const getContactEnquiryNotificationHtml = ({
                       <tr>
                         <td style="color: #bca16d; font-size: 13px; font-weight: 600;">Email:</td>
                         <td style="color: #f3f4f6; font-size: 13px;">
-                          <a href="mailto:${safeEmail}" style="color: #d4af37; text-decoration: none;">${safeEmail}</a>
+                          <a href="mailto:${safeEmail}" style="color: #d4af37; text-decoration: none;">${safeEmail}</a>${verifiedBadge}
                         </td>
                       </tr>
                       <tr>
@@ -176,13 +187,26 @@ const getContactEnquiryNotificationHtml = ({
                         <td style="color: #f3f4f6; font-size: 13px;">${safePhone}</td>
                       </tr>
                       <tr>
-                        <td style="color: #bca16d; font-size: 13px; font-weight: 600;">Subject:</td>
+                        <td style="color: #bca16d; font-size: 13px; font-weight: 600;">Topic:</td>
                         <td style="color: #fef3c7; font-size: 13px; font-weight: 600;">${safeSubject}</td>
+                      </tr>
+                      <tr>
+                        <td style="color: #bca16d; font-size: 13px; font-weight: 600;">Reply Language:</td>
+                        <td style="color: #f3f4f6; font-size: 13px;">${safeLang}</td>
+                      </tr>
+                      <tr>
+                        <td style="color: #bca16d; font-size: 13px; font-weight: 600;">Source:</td>
+                        <td style="color: #f3f4f6; font-size: 13px;">${safeSource}</td>
                       </tr>
                       <tr>
                         <td style="color: #bca16d; font-size: 13px; font-weight: 600;">Submitted:</td>
                         <td style="color: #9ca3af; font-size: 12px;">${safeTime}</td>
                       </tr>
+                      ${safeRef ? `
+                      <tr>
+                        <td style="color: #bca16d; font-size: 13px; font-weight: 600;">Reference ID:</td>
+                        <td style="color: #f7d78e; font-size: 13px; font-family: monospace; font-weight: 700;">${safeRef}</td>
+                      </tr>` : ""}
                       ${safeId ? `
                       <tr>
                         <td style="color: #bca16d; font-size: 13px; font-weight: 600;">Enquiry ID:</td>
@@ -274,9 +298,99 @@ const getOtpVerificationHtml = ({ code, mode = "help" }) => {
 </html>`;
 };
 
+const getContactConfirmationHtml = ({
+  name,
+  referenceId,
+  topic = "General Help",
+  preferredLanguage = "English",
+  message = "",
+}) => {
+  const currentYear = new Date().getFullYear();
+  const safeName = escapeHtml(name || "User");
+  const safeRef = escapeHtml(referenceId || "");
+  const safeTopic = escapeHtml(topic);
+  const safeLang = escapeHtml(preferredLanguage);
+  const previewMsg = escapeHtml(String(message || "").slice(0, 500)).replace(/\n/g, "<br/>");
+  const isHindi = preferredLanguage === "Hindi";
+
+  return `<!DOCTYPE html>
+<html lang="${isHindi ? "hi" : "en"}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGUAA Support Confirmation</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f8eedf;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif;color:#403536;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f8eedf;padding:32px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" style="max-width:560px;background-color:#ffffff;border:1px solid #d9b568;border-radius:16px;overflow:hidden;">
+          <tr>
+            <td align="center" style="padding:26px 24px;background:linear-gradient(135deg,#35101c 0%,#681b35 100%);border-bottom:2px solid #d9b568;">
+              <h1 style="margin:0;color:#f7d78e;font-size:24px;font-weight:700;letter-spacing:3px;text-transform:uppercase;">AGUAA</h1>
+              <p style="margin:6px 0 0;color:#fffaf2;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;">Help &amp; Support Confirmation</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:28px 28px 24px;">
+              <h2 style="margin:0 0 10px;color:#481426;font-size:20px;font-weight:700;">
+                ${isHindi ? "आपका संदेश सफलतापूर्वक प्राप्त हुआ!" : "We Received Your Message!"}
+              </h2>
+              <p style="margin:0 0 16px;color:#403536;font-size:15px;line-height:1.6;">
+                ${isHindi ? `नमस्ते ${safeName},` : `Hello ${safeName},`}
+              </p>
+              <p style="margin:0 0 20px;color:#403536;font-size:14px;line-height:1.65;">
+                ${
+                  isHindi
+                    ? "AGUAA से संपर्क करने के लिए धन्यवाद। हमारी टीम जल्द से जल्द आपके सवाल का जवाब इसी ईमेल पर देगी।"
+                    : "Thank you for contacting AGUAA. Our team will review your message and reply to this email as soon as possible."
+                }
+              </p>
+
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#fffaf2;border:1px solid #e7d19f;border-radius:12px;margin-bottom:20px;">
+                <tr>
+                  <td style="padding:16px 18px;">
+                    <p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#70615b;letter-spacing:1px;text-transform:uppercase;">Reference ID</p>
+                    <p style="margin:0 0 12px;font-size:18px;font-weight:700;color:#481426;font-family:monospace;">${safeRef}</p>
+                    <p style="margin:0;font-size:13px;color:#403536;"><strong>Topic:</strong> ${safeTopic} &nbsp;|&nbsp; <strong>Reply Language:</strong> ${safeLang}</p>
+                  </td>
+                </tr>
+              </table>
+
+              ${previewMsg ? `
+              <div style="margin-bottom:20px;padding:12px 14px;border-left:3px solid #d9b568;background:#fffaf2;border-radius:6px;">
+                <p style="margin:0 0 4px;font-size:11px;font-weight:700;color:#70615b;text-transform:uppercase;">Your Message</p>
+                <p style="margin:0;font-size:13px;color:#403536;line-height:1.55;">${previewMsg}</p>
+              </div>` : ""}
+
+              <p style="margin:0;padding:12px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;font-size:12px;color:#7f1d1d;line-height:1.5;">
+                ${
+                  isHindi
+                    ? "सुरक्षा सूचना: कृपया ईमेल के जवाब में अपना पासवर्ड, OTP या आधार नंबर साझा न करें।"
+                    : "Safety notice: Please do not share passwords, OTPs, or Aadhaar numbers in your reply."
+                }
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:16px 24px;background:#fffaf2;border-top:1px solid #eadcc6;">
+              <p style="margin:0;font-size:12px;color:#70615b;">
+                © ${currentYear} AGUAA • <a href="https://myaguaa.in" style="color:#681b35;text-decoration:none;font-weight:600;">myaguaa.in</a>
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+};
+
 module.exports = sendEmail;
 module.exports.sendEmail = sendEmail;
 module.exports.resolveEmailProvider = resolveEmailProvider;
 module.exports.getPasswordResetHtml = getPasswordResetHtml;
 module.exports.getContactEnquiryNotificationHtml = getContactEnquiryNotificationHtml;
+module.exports.getContactConfirmationHtml = getContactConfirmationHtml;
 module.exports.getOtpVerificationHtml = getOtpVerificationHtml;

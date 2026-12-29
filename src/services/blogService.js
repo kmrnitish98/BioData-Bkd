@@ -26,7 +26,8 @@ async function syncDueScheduledBlogs() {
           publishedAt: { $ifNull: ['$publishedAt', '$scheduledAt'] },
         },
       },
-    ]
+    ],
+    { updatePipeline: true }
   ).catch(() => {});
 }
 
@@ -376,7 +377,7 @@ async function updateAdminBlog(id, data, userId) {
     await Blog.updateMany({ _id: { $ne: id }, isFeatured: true }, { $set: { isFeatured: false } });
   }
 
-  const updated = await Blog.findByIdAndUpdate(id, { $set: updates }, { new: true, runValidators: true }).lean();
+  const updated = await Blog.findByIdAndUpdate(id, { $set: updates }, { returnDocument: 'after', runValidators: true }).lean();
   return updated;
 }
 

@@ -87,8 +87,8 @@ const reviewSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Maintain seamless compatibility between legacy `consent` and `publicationConsent`
-reviewSchema.pre('validate', function syncConsentFields(next) {
+// Maintain seamless compatibility between legacy `consent` and `publicationConsent` (Mongoose 9 sync hook)
+reviewSchema.pre('validate', function syncConsentFields() {
   const agreed = this.consent === true || this.publicationConsent === true;
   if (!agreed) {
     this.invalidate('consent', 'Publication consent is required');
@@ -96,7 +96,6 @@ reviewSchema.pre('validate', function syncConsentFields(next) {
     this.consent = true;
     this.publicationConsent = true;
   }
-  next();
 });
 
 reviewSchema.index({ status: 1, isHidden: 1, isFeatured: -1, approvedAt: -1, createdAt: -1 });

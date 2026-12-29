@@ -29,7 +29,7 @@ async function syncSampleRetirementFlag() {
     await SiteSetting.findOneAndUpdate(
       { key: SAMPLES_RETIRED_KEY },
       { $set: { value: true } },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: 'after' }
     );
     return true;
   }

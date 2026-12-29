@@ -25,3 +25,16 @@ yarn-error.log*
 # Build output (if ever added)
 dist/
 build/
+
+# QA & temporary database artifacts
+*.pdf
+qa-screenshots/
+.tmp-*/
+tmp-mongo*/
+
+# Local backups
+*.backup
+*.bak
+
+# Temporary testing files
+.test-tmp/

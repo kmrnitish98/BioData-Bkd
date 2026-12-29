@@ -1,0 +1,3884 @@
+{
+  "countryCode": "IN",
+  "countryName": "India",
+  "source": "Local Government Directory (LGD) via captn3m0/india-local-government-directory",
+  "states": [
+    {
+      "code": "35",
+      "name": "Andaman and Nicobar Islands",
+      "type": "UT"
+    },
+    {
+      "code": "28",
+      "name": "Andhra Pradesh",
+      "type": "State"
+    },
+    {
+      "code": "12",
+      "name": "Arunachal Pradesh",
+      "type": "State"
+    },
+    {
+      "code": "18",
+      "name": "Assam",
+      "type": "State"
+    },
+    {
+      "code": "10",
+      "name": "Bihar",
+      "type": "State"
+    },
+    {
+      "code": "4",
+      "name": "Chandigarh",
+      "type": "UT"
+    },
+    {
+      "code": "22",
+      "name": "Chhattisgarh",
+      "type": "State"
+    },
+    {
+      "code": "38",
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "type": "UT"
+    },
+    {
+      "code": "7",
+      "name": "Delhi",
+      "type": "UT"
+    },
+    {
+      "code": "30",
+      "name": "Goa",
+      "type": "State"
+    },
+    {
+      "code": "24",
+      "name": "Gujarat",
+      "type": "State"
+    },
+    {
+      "code": "6",
+      "name": "Haryana",
+      "type": "State"
+    },
+    {
+      "code": "2",
+      "name": "Himachal Pradesh",
+      "type": "State"
+    },
+    {
+      "code": "1",
+      "name": "Jammu and Kashmir",
+      "type": "UT"
+    },
+    {
+      "code": "20",
+      "name": "Jharkhand",
+      "type": "State"
+    },
+    {
+      "code": "29",
+      "name": "Karnataka",
+      "type": "State"
+    },
+    {
+      "code": "32",
+      "name": "Kerala",
+      "type": "State"
+    },
+    {
+      "code": "37",
+      "name": "Ladakh",
+      "type": "UT"
+    },
+    {
+      "code": "31",
+      "name": "Lakshadweep",
+      "type": "UT"
+    },
+    {
+      "code": "23",
+      "name": "Madhya Pradesh",
+      "type": "State"
+    },
+    {
+      "code": "27",
+      "name": "Maharashtra",
+      "type": "State"
+    },
+    {
+      "code": "14",
+      "name": "Manipur",
+      "type": "State"
+    },
+    {
+      "code": "17",
+      "name": "Meghalaya",
+      "type": "State"
+    },
+    {
+      "code": "15",
+      "name": "Mizoram",
+      "type": "State"
+    },
+    {
+      "code": "13",
+      "name": "Nagaland",
+      "type": "State"
+    },
+    {
+      "code": "21",
+      "name": "Odisha",
+      "type": "State"
+    },
+    {
+      "code": "34",
+      "name": "Puducherry",
+      "type": "UT"
+    },
+    {
+      "code": "3",
+      "name": "Punjab",
+      "type": "State"
+    },
+    {
+      "code": "8",
+      "name": "Rajasthan",
+      "type": "State"
+    },
+    {
+      "code": "11",
+      "name": "Sikkim",
+      "type": "State"
+    },
+    {
+      "code": "33",
+      "name": "Tamil Nadu",
+      "type": "State"
+    },
+    {
+      "code": "36",
+      "name": "Telangana",
+      "type": "State"
+    },
+    {
+      "code": "16",
+      "name": "Tripura",
+      "type": "State"
+    },
+    {
+      "code": "9",
+      "name": "Uttar Pradesh",
+      "type": "State"
+    },
+    {
+      "code": "5",
+      "name": "Uttarakhand",
+      "type": "State"
+    },
+    {
+      "code": "19",
+      "name": "West Bengal",
+      "type": "State"
+    }
+  ],
+  "districts": [
+    {
+      "code": "1",
+      "stateCode": "1",
+      "name": "Anantnag"
+    },
+    {
+      "code": "623",
+      "stateCode": "1",
+      "name": "Bandipora"
+    },
+    {
+      "code": "3",
+      "stateCode": "1",
+      "name": "Baramulla"
+    },
+    {
+      "code": "2",
+      "stateCode": "1",
+      "name": "Budgam"
+    },
+    {
+      "code": "4",
+      "stateCode": "1",
+      "name": "Doda"
+    },
+    {
+      "code": "626",
+      "stateCode": "1",
+      "name": "Ganderbal"
+    },
+    {
+      "code": "5",
+      "stateCode": "1",
+      "name": "Jammu"
+    },
+    {
+      "code": "7",
+      "stateCode": "1",
+      "name": "Kathua"
+    },
+    {
+      "code": "620",
+      "stateCode": "1",
+      "name": "Kishtwar"
+    },
+    {
+      "code": "622",
+      "stateCode": "1",
+      "name": "Kulgam"
+    },
+    {
+      "code": "8",
+      "stateCode": "1",
+      "name": "Kupwara"
+    },
+    {
+      "code": "10",
+      "stateCode": "1",
+      "name": "Poonch"
+    },
+    {
+      "code": "11",
+      "stateCode": "1",
+      "name": "Pulwama"
+    },
+    {
+      "code": "12",
+      "stateCode": "1",
+      "name": "Rajouri"
+    },
+    {
+      "code": "621",
+      "stateCode": "1",
+      "name": "Ramban"
+    },
+    {
+      "code": "627",
+      "stateCode": "1",
+      "name": "Reasi"
+    },
+    {
+      "code": "624",
+      "stateCode": "1",
+      "name": "Samba"
+    },
+    {
+      "code": "625",
+      "stateCode": "1",
+      "name": "Shopian"
+    },
+    {
+      "code": "13",
+      "stateCode": "1",
+      "name": "Srinagar"
+    },
+    {
+      "code": "14",
+      "stateCode": "1",
+      "name": "Udhampur"
+    },
+    {
+      "code": "15",
+      "stateCode": "2",
+      "name": "Bilaspur"
+    },
+    {
+      "code": "16",
+      "stateCode": "2",
+      "name": "Chamba"
+    },
+    {
+      "code": "17",
+      "stateCode": "2",
+      "name": "Hamirpur"
+    },
+    {
+      "code": "18",
+      "stateCode": "2",
+      "name": "Kangra"
+    },
+    {
+      "code": "19",
+      "stateCode": "2",
+      "name": "Kinnaur"
+    },
+    {
+      "code": "20",
+      "stateCode": "2",
+      "name": "Kullu"
+    },
+    {
+      "code": "21",
+      "stateCode": "2",
+      "name": "Lahul and Spiti"
+    },
+    {
+      "code": "22",
+      "stateCode": "2",
+      "name": "Mandi"
+    },
+    {
+      "code": "23",
+      "stateCode": "2",
+      "name": "Shimla"
+    },
+    {
+      "code": "24",
+      "stateCode": "2",
+      "name": "Sirmaur"
+    },
+    {
+      "code": "25",
+      "stateCode": "2",
+      "name": "Solan"
+    },
+    {
+      "code": "26",
+      "stateCode": "2",
+      "name": "Una"
+    },
+    {
+      "code": "27",
+      "stateCode": "3",
+      "name": "Amritsar"
+    },
+    {
+      "code": "605",
+      "stateCode": "3",
+      "name": "Barnala"
+    },
+    {
+      "code": "28",
+      "stateCode": "3",
+      "name": "Bathinda"
+    },
+    {
+      "code": "29",
+      "stateCode": "3",
+      "name": "Faridkot"
+    },
+    {
+      "code": "30",
+      "stateCode": "3",
+      "name": "Fatehgarh Sahib"
+    },
+    {
+      "code": "651",
+      "stateCode": "3",
+      "name": "Fazilka"
+    },
+    {
+      "code": "31",
+      "stateCode": "3",
+      "name": "Ferozepur"
+    },
+    {
+      "code": "32",
+      "stateCode": "3",
+      "name": "Gurdaspur"
+    },
+    {
+      "code": "33",
+      "stateCode": "3",
+      "name": "Hoshiarpur"
+    },
+    {
+      "code": "34",
+      "stateCode": "3",
+      "name": "Jalandhar"
+    },
+    {
+      "code": "35",
+      "stateCode": "3",
+      "name": "Kapurthala"
+    },
+    {
+      "code": "36",
+      "stateCode": "3",
+      "name": "Ludhiana"
+    },
+    {
+      "code": "737",
+      "stateCode": "3",
+      "name": "Malerkotla"
+    },
+    {
+      "code": "37",
+      "stateCode": "3",
+      "name": "Mansa"
+    },
+    {
+      "code": "38",
+      "stateCode": "3",
+      "name": "Moga"
+    },
+    {
+      "code": "662",
+      "stateCode": "3",
+      "name": "Pathankot"
+    },
+    {
+      "code": "41",
+      "stateCode": "3",
+      "name": "Patiala"
+    },
+    {
+      "code": "42",
+      "stateCode": "3",
+      "name": "Rupnagar"
+    },
+    {
+      "code": "608",
+      "stateCode": "3",
+      "name": "S.a.s Nagar"
+    },
+    {
+      "code": "43",
+      "stateCode": "3",
+      "name": "Sangrur"
+    },
+    {
+      "code": "40",
+      "stateCode": "3",
+      "name": "Shahid Bhagat Singh Nagar"
+    },
+    {
+      "code": "39",
+      "stateCode": "3",
+      "name": "Sri Muktsar Sahib"
+    },
+    {
+      "code": "609",
+      "stateCode": "3",
+      "name": "Tarn Taran"
+    },
+    {
+      "code": "44",
+      "stateCode": "4",
+      "name": "Chandigarh"
+    },
+    {
+      "code": "45",
+      "stateCode": "5",
+      "name": "Almora"
+    },
+    {
+      "code": "46",
+      "stateCode": "5",
+      "name": "Bageshwar"
+    },
+    {
+      "code": "47",
+      "stateCode": "5",
+      "name": "Chamoli"
+    },
+    {
+      "code": "48",
+      "stateCode": "5",
+      "name": "Champawat"
+    },
+    {
+      "code": "49",
+      "stateCode": "5",
+      "name": "Dehradun"
+    },
+    {
+      "code": "50",
+      "stateCode": "5",
+      "name": "Haridwar"
+    },
+    {
+      "code": "51",
+      "stateCode": "5",
+      "name": "Nainital"
+    },
+    {
+      "code": "52",
+      "stateCode": "5",
+      "name": "Pauri Garhwal"
+    },
+    {
+      "code": "53",
+      "stateCode": "5",
+      "name": "Pithoragarh"
+    },
+    {
+      "code": "54",
+      "stateCode": "5",
+      "name": "Rudra Prayag"
+    },
+    {
+      "code": "55",
+      "stateCode": "5",
+      "name": "Tehri Garhwal"
+    },
+    {
+      "code": "56",
+      "stateCode": "5",
+      "name": "Udam Singh Nagar"
+    },
+    {
+      "code": "57",
+      "stateCode": "5",
+      "name": "Uttar Kashi"
+    },
+    {
+      "code": "58",
+      "stateCode": "6",
+      "name": "Ambala"
+    },
+    {
+      "code": "59",
+      "stateCode": "6",
+      "name": "Bhiwani"
+    },
+    {
+      "code": "701",
+      "stateCode": "6",
+      "name": "Charki Dadri"
+    },
+    {
+      "code": "60",
+      "stateCode": "6",
+      "name": "Faridabad"
+    },
+    {
+      "code": "61",
+      "stateCode": "6",
+      "name": "Fatehabad"
+    },
+    {
+      "code": "62",
+      "stateCode": "6",
+      "name": "Gurugram"
+    },
+    {
+      "code": "63",
+      "stateCode": "6",
+      "name": "Hisar"
+    },
+    {
+      "code": "64",
+      "stateCode": "6",
+      "name": "Jhajjar"
+    },
+    {
+      "code": "65",
+      "stateCode": "6",
+      "name": "Jind"
+    },
+    {
+      "code": "66",
+      "stateCode": "6",
+      "name": "Kaithal"
+    },
+    {
+      "code": "67",
+      "stateCode": "6",
+      "name": "Karnal"
+    },
+    {
+      "code": "68",
+      "stateCode": "6",
+      "name": "Kurukshetra"
+    },
+    {
+      "code": "69",
+      "stateCode": "6",
+      "name": "Mahendragarh"
+    },
+    {
+      "code": "604",
+      "stateCode": "6",
+      "name": "Nuh"
+    },
+    {
+      "code": "619",
+      "stateCode": "6",
+      "name": "Palwal"
+    },
+    {
+      "code": "70",
+      "stateCode": "6",
+      "name": "Panchkula"
+    },
+    {
+      "code": "71",
+      "stateCode": "6",
+      "name": "Panipat"
+    },
+    {
+      "code": "72",
+      "stateCode": "6",
+      "name": "Rewari"
+    },
+    {
+      "code": "73",
+      "stateCode": "6",
+      "name": "Rohtak"
+    },
+    {
+      "code": "74",
+      "stateCode": "6",
+      "name": "Sirsa"
+    },
+    {
+      "code": "75",
+      "stateCode": "6",
+      "name": "Sonipat"
+    },
+    {
+      "code": "76",
+      "stateCode": "6",
+      "name": "Yamunanagar"
+    },
+    {
+      "code": "77",
+      "stateCode": "7",
+      "name": "Central"
+    },
+    {
+      "code": "78",
+      "stateCode": "7",
+      "name": "East"
+    },
+    {
+      "code": "79",
+      "stateCode": "7",
+      "name": "New Delhi"
+    },
+    {
+      "code": "80",
+      "stateCode": "7",
+      "name": "North"
+    },
+    {
+      "code": "81",
+      "stateCode": "7",
+      "name": "North East"
+    },
+    {
+      "code": "82",
+      "stateCode": "7",
+      "name": "North West"
+    },
+    {
+      "code": "671",
+      "stateCode": "7",
+      "name": "Shahdara"
+    },
+    {
+      "code": "83",
+      "stateCode": "7",
+      "name": "South"
+    },
+    {
+      "code": "670",
+      "stateCode": "7",
+      "name": "South East"
+    },
+    {
+      "code": "84",
+      "stateCode": "7",
+      "name": "South West"
+    },
+    {
+      "code": "85",
+      "stateCode": "7",
+      "name": "West"
+    },
+    {
+      "code": "86",
+      "stateCode": "8",
+      "name": "Ajmer"
+    },
+    {
+      "code": "87",
+      "stateCode": "8",
+      "name": "Alwar"
+    },
+    {
+      "code": "88",
+      "stateCode": "8",
+      "name": "Banswara"
+    },
+    {
+      "code": "89",
+      "stateCode": "8",
+      "name": "Baran"
+    },
+    {
+      "code": "90",
+      "stateCode": "8",
+      "name": "Barmer"
+    },
+    {
+      "code": "91",
+      "stateCode": "8",
+      "name": "Bharatpur"
+    },
+    {
+      "code": "92",
+      "stateCode": "8",
+      "name": "Bhilwara"
+    },
+    {
+      "code": "93",
+      "stateCode": "8",
+      "name": "Bikaner"
+    },
+    {
+      "code": "94",
+      "stateCode": "8",
+      "name": "Bundi"
+    },
+    {
+      "code": "95",
+      "stateCode": "8",
+      "name": "Chittorgarh"
+    },
+    {
+      "code": "96",
+      "stateCode": "8",
+      "name": "Churu"
+    },
+    {
+      "code": "97",
+      "stateCode": "8",
+      "name": "Dausa"
+    },
+    {
+      "code": "98",
+      "stateCode": "8",
+      "name": "Dholpur"
+    },
+    {
+      "code": "99",
+      "stateCode": "8",
+      "name": "Dungarpur"
+    },
+    {
+      "code": "100",
+      "stateCode": "8",
+      "name": "Ganganagar"
+    },
+    {
+      "code": "101",
+      "stateCode": "8",
+      "name": "Hanumangarh"
+    },
+    {
+      "code": "102",
+      "stateCode": "8",
+      "name": "Jaipur"
+    },
+    {
+      "code": "103",
+      "stateCode": "8",
+      "name": "Jaisalmer"
+    },
+    {
+      "code": "104",
+      "stateCode": "8",
+      "name": "Jalore"
+    },
+    {
+      "code": "105",
+      "stateCode": "8",
+      "name": "Jhalawar"
+    },
+    {
+      "code": "106",
+      "stateCode": "8",
+      "name": "Jhunjhunu"
+    },
+    {
+      "code": "107",
+      "stateCode": "8",
+      "name": "Jodhpur"
+    },
+    {
+      "code": "108",
+      "stateCode": "8",
+      "name": "Karauli"
+    },
+    {
+      "code": "109",
+      "stateCode": "8",
+      "name": "Kota"
+    },
+    {
+      "code": "110",
+      "stateCode": "8",
+      "name": "Nagaur"
+    },
+    {
+      "code": "111",
+      "stateCode": "8",
+      "name": "Pali"
+    },
+    {
+      "code": "629",
+      "stateCode": "8",
+      "name": "Pratapgarh"
+    },
+    {
+      "code": "112",
+      "stateCode": "8",
+      "name": "Rajsamand"
+    },
+    {
+      "code": "113",
+      "stateCode": "8",
+      "name": "Sawai Madhopur"
+    },
+    {
+      "code": "114",
+      "stateCode": "8",
+      "name": "Sikar"
+    },
+    {
+      "code": "115",
+      "stateCode": "8",
+      "name": "Sirohi"
+    },
+    {
+      "code": "116",
+      "stateCode": "8",
+      "name": "Tonk"
+    },
+    {
+      "code": "117",
+      "stateCode": "8",
+      "name": "Udaipur"
+    },
+    {
+      "code": "118",
+      "stateCode": "9",
+      "name": "Agra"
+    },
+    {
+      "code": "119",
+      "stateCode": "9",
+      "name": "Aligarh"
+    },
+    {
+      "code": "121",
+      "stateCode": "9",
+      "name": "Ambedkar Nagar"
+    },
+    {
+      "code": "640",
+      "stateCode": "9",
+      "name": "Amethi"
+    },
+    {
+      "code": "154",
+      "stateCode": "9",
+      "name": "Amroha"
+    },
+    {
+      "code": "122",
+      "stateCode": "9",
+      "name": "Auraiya"
+    },
+    {
+      "code": "140",
+      "stateCode": "9",
+      "name": "Ayodhya"
+    },
+    {
+      "code": "123",
+      "stateCode": "9",
+      "name": "Azamgarh"
+    },
+    {
+      "code": "124",
+      "stateCode": "9",
+      "name": "Baghpat"
+    },
+    {
+      "code": "125",
+      "stateCode": "9",
+      "name": "Bahraich"
+    },
+    {
+      "code": "126",
+      "stateCode": "9",
+      "name": "Ballia"
+    },
+    {
+      "code": "127",
+      "stateCode": "9",
+      "name": "Balrampur"
+    },
+    {
+      "code": "128",
+      "stateCode": "9",
+      "name": "Banda"
+    },
+    {
+      "code": "129",
+      "stateCode": "9",
+      "name": "Barabanki"
+    },
+    {
+      "code": "130",
+      "stateCode": "9",
+      "name": "Bareilly"
+    },
+    {
+      "code": "131",
+      "stateCode": "9",
+      "name": "Basti"
+    },
+    {
+      "code": "179",
+      "stateCode": "9",
+      "name": "Bhadohi"
+    },
+    {
+      "code": "132",
+      "stateCode": "9",
+      "name": "Bijnor"
+    },
+    {
+      "code": "133",
+      "stateCode": "9",
+      "name": "Budaun"
+    },
+    {
+      "code": "134",
+      "stateCode": "9",
+      "name": "Bulandshahr"
+    },
+    {
+      "code": "135",
+      "stateCode": "9",
+      "name": "Chandauli"
+    },
+    {
+      "code": "136",
+      "stateCode": "9",
+      "name": "Chitrakoot"
+    },
+    {
+      "code": "137",
+      "stateCode": "9",
+      "name": "Deoria"
+    },
+    {
+      "code": "138",
+      "stateCode": "9",
+      "name": "Etah"
+    },
+    {
+      "code": "139",
+      "stateCode": "9",
+      "name": "Etawah"
+    },
+    {
+      "code": "141",
+      "stateCode": "9",
+      "name": "Farrukhabad"
+    },
+    {
+      "code": "142",
+      "stateCode": "9",
+      "name": "Fatehpur"
+    },
+    {
+      "code": "143",
+      "stateCode": "9",
+      "name": "Firozabad"
+    },
+    {
+      "code": "144",
+      "stateCode": "9",
+      "name": "Gautam Buddha Nagar"
+    },
+    {
+      "code": "145",
+      "stateCode": "9",
+      "name": "Ghaziabad"
+    },
+    {
+      "code": "146",
+      "stateCode": "9",
+      "name": "Ghazipur"
+    },
+    {
+      "code": "147",
+      "stateCode": "9",
+      "name": "Gonda"
+    },
+    {
+      "code": "148",
+      "stateCode": "9",
+      "name": "Gorakhpur"
+    },
+    {
+      "code": "149",
+      "stateCode": "9",
+      "name": "Hamirpur"
+    },
+    {
+      "code": "661",
+      "stateCode": "9",
+      "name": "Hapur"
+    },
+    {
+      "code": "150",
+      "stateCode": "9",
+      "name": "Hardoi"
+    },
+    {
+      "code": "163",
+      "stateCode": "9",
+      "name": "Hathras"
+    },
+    {
+      "code": "151",
+      "stateCode": "9",
+      "name": "Jalaun"
+    },
+    {
+      "code": "152",
+      "stateCode": "9",
+      "name": "Jaunpur"
+    },
+    {
+      "code": "153",
+      "stateCode": "9",
+      "name": "Jhansi"
+    },
+    {
+      "code": "155",
+      "stateCode": "9",
+      "name": "Kannauj"
+    },
+    {
+      "code": "156",
+      "stateCode": "9",
+      "name": "Kanpur Dehat"
+    },
+    {
+      "code": "157",
+      "stateCode": "9",
+      "name": "Kanpur Nagar"
+    },
+    {
+      "code": "633",
+      "stateCode": "9",
+      "name": "Kasganj"
+    },
+    {
+      "code": "158",
+      "stateCode": "9",
+      "name": "Kaushambi"
+    },
+    {
+      "code": "159",
+      "stateCode": "9",
+      "name": "Kheri"
+    },
+    {
+      "code": "160",
+      "stateCode": "9",
+      "name": "Kushi Nagar"
+    },
+    {
+      "code": "161",
+      "stateCode": "9",
+      "name": "Lalitpur"
+    },
+    {
+      "code": "162",
+      "stateCode": "9",
+      "name": "Lucknow"
+    },
+    {
+      "code": "164",
+      "stateCode": "9",
+      "name": "Maharajganj"
+    },
+    {
+      "code": "165",
+      "stateCode": "9",
+      "name": "Mahoba"
+    },
+    {
+      "code": "166",
+      "stateCode": "9",
+      "name": "Mainpuri"
+    },
+    {
+      "code": "167",
+      "stateCode": "9",
+      "name": "Mathura"
+    },
+    {
+      "code": "168",
+      "stateCode": "9",
+      "name": "Mau"
+    },
+    {
+      "code": "169",
+      "stateCode": "9",
+      "name": "Meerut"
+    },
+    {
+      "code": "170",
+      "stateCode": "9",
+      "name": "Mirzapur"
+    },
+    {
+      "code": "171",
+      "stateCode": "9",
+      "name": "Moradabad"
+    },
+    {
+      "code": "172",
+      "stateCode": "9",
+      "name": "Muzaffarnagar"
+    },
+    {
+      "code": "173",
+      "stateCode": "9",
+      "name": "Pilibhit"
+    },
+    {
+      "code": "174",
+      "stateCode": "9",
+      "name": "Pratapgarh"
+    },
+    {
+      "code": "120",
+      "stateCode": "9",
+      "name": "Prayagraj"
+    },
+    {
+      "code": "175",
+      "stateCode": "9",
+      "name": "Rae Bareli"
+    },
+    {
+      "code": "176",
+      "stateCode": "9",
+      "name": "Rampur"
+    },
+    {
+      "code": "177",
+      "stateCode": "9",
+      "name": "Saharanpur"
+    },
+    {
+      "code": "659",
+      "stateCode": "9",
+      "name": "Sambhal"
+    },
+    {
+      "code": "178",
+      "stateCode": "9",
+      "name": "Sant Kabeer Nagar"
+    },
+    {
+      "code": "180",
+      "stateCode": "9",
+      "name": "Shahjahanpur"
+    },
+    {
+      "code": "660",
+      "stateCode": "9",
+      "name": "Shamli"
+    },
+    {
+      "code": "181",
+      "stateCode": "9",
+      "name": "Shravasti"
+    },
+    {
+      "code": "182",
+      "stateCode": "9",
+      "name": "Siddharth Nagar"
+    },
+    {
+      "code": "183",
+      "stateCode": "9",
+      "name": "Sitapur"
+    },
+    {
+      "code": "184",
+      "stateCode": "9",
+      "name": "Sonbhadra"
+    },
+    {
+      "code": "185",
+      "stateCode": "9",
+      "name": "Sultanpur"
+    },
+    {
+      "code": "186",
+      "stateCode": "9",
+      "name": "Unnao"
+    },
+    {
+      "code": "187",
+      "stateCode": "9",
+      "name": "Varanasi"
+    },
+    {
+      "code": "188",
+      "stateCode": "10",
+      "name": "Araria"
+    },
+    {
+      "code": "611",
+      "stateCode": "10",
+      "name": "Arwal"
+    },
+    {
+      "code": "189",
+      "stateCode": "10",
+      "name": "Aurangabad"
+    },
+    {
+      "code": "190",
+      "stateCode": "10",
+      "name": "Banka"
+    },
+    {
+      "code": "191",
+      "stateCode": "10",
+      "name": "Begusarai"
+    },
+    {
+      "code": "192",
+      "stateCode": "10",
+      "name": "Bhagalpur"
+    },
+    {
+      "code": "193",
+      "stateCode": "10",
+      "name": "Bhojpur"
+    },
+    {
+      "code": "194",
+      "stateCode": "10",
+      "name": "Buxar"
+    },
+    {
+      "code": "195",
+      "stateCode": "10",
+      "name": "Darbhanga"
+    },
+    {
+      "code": "196",
+      "stateCode": "10",
+      "name": "Gaya"
+    },
+    {
+      "code": "197",
+      "stateCode": "10",
+      "name": "Gopalganj"
+    },
+    {
+      "code": "198",
+      "stateCode": "10",
+      "name": "Jamui"
+    },
+    {
+      "code": "199",
+      "stateCode": "10",
+      "name": "Jehanabad"
+    },
+    {
+      "code": "200",
+      "stateCode": "10",
+      "name": "Kaimur (Bhabua)"
+    },
+    {
+      "code": "201",
+      "stateCode": "10",
+      "name": "Katihar"
+    },
+    {
+      "code": "202",
+      "stateCode": "10",
+      "name": "Khagaria"
+    },
+    {
+      "code": "203",
+      "stateCode": "10",
+      "name": "Kishanganj"
+    },
+    {
+      "code": "204",
+      "stateCode": "10",
+      "name": "Lakhisarai"
+    },
+    {
+      "code": "205",
+      "stateCode": "10",
+      "name": "Madhepura"
+    },
+    {
+      "code": "206",
+      "stateCode": "10",
+      "name": "Madhubani"
+    },
+    {
+      "code": "207",
+      "stateCode": "10",
+      "name": "Munger"
+    },
+    {
+      "code": "208",
+      "stateCode": "10",
+      "name": "Muzaffarpur"
+    },
+    {
+      "code": "209",
+      "stateCode": "10",
+      "name": "Nalanda"
+    },
+    {
+      "code": "210",
+      "stateCode": "10",
+      "name": "Nawada"
+    },
+    {
+      "code": "211",
+      "stateCode": "10",
+      "name": "Pashchim Champaran"
+    },
+    {
+      "code": "212",
+      "stateCode": "10",
+      "name": "Patna"
+    },
+    {
+      "code": "213",
+      "stateCode": "10",
+      "name": "Purbi Champaran"
+    },
+    {
+      "code": "214",
+      "stateCode": "10",
+      "name": "Purnia"
+    },
+    {
+      "code": "215",
+      "stateCode": "10",
+      "name": "Rohtas"
+    },
+    {
+      "code": "216",
+      "stateCode": "10",
+      "name": "Saharsa"
+    },
+    {
+      "code": "217",
+      "stateCode": "10",
+      "name": "Samastipur"
+    },
+    {
+      "code": "218",
+      "stateCode": "10",
+      "name": "Saran"
+    },
+    {
+      "code": "219",
+      "stateCode": "10",
+      "name": "Sheikhpura"
+    },
+    {
+      "code": "220",
+      "stateCode": "10",
+      "name": "Sheohar"
+    },
+    {
+      "code": "221",
+      "stateCode": "10",
+      "name": "Sitamarhi"
+    },
+    {
+      "code": "222",
+      "stateCode": "10",
+      "name": "Siwan"
+    },
+    {
+      "code": "223",
+      "stateCode": "10",
+      "name": "Supaul"
+    },
+    {
+      "code": "224",
+      "stateCode": "10",
+      "name": "Vaishali"
+    },
+    {
+      "code": "225",
+      "stateCode": "11",
+      "name": "Gangtok"
+    },
+    {
+      "code": "226",
+      "stateCode": "11",
+      "name": "North District"
+    },
+    {
+      "code": "227",
+      "stateCode": "11",
+      "name": "South District"
+    },
+    {
+      "code": "228",
+      "stateCode": "11",
+      "name": "West District"
+    },
+    {
+      "code": "628",
+      "stateCode": "12",
+      "name": "Anjaw"
+    },
+    {
+      "code": "229",
+      "stateCode": "12",
+      "name": "Changlang"
+    },
+    {
+      "code": "230",
+      "stateCode": "12",
+      "name": "Dibang Valley"
+    },
+    {
+      "code": "231",
+      "stateCode": "12",
+      "name": "East Kameng"
+    },
+    {
+      "code": "232",
+      "stateCode": "12",
+      "name": "East Siang"
+    },
+    {
+      "code": "718",
+      "stateCode": "12",
+      "name": "Kamle"
+    },
+    {
+      "code": "677",
+      "stateCode": "12",
+      "name": "Kra Daadi"
+    },
+    {
+      "code": "233",
+      "stateCode": "12",
+      "name": "Kurung Kumey"
+    },
+    {
+      "code": "724",
+      "stateCode": "12",
+      "name": "Leparada"
+    },
+    {
+      "code": "234",
+      "stateCode": "12",
+      "name": "Lohit"
+    },
+    {
+      "code": "666",
+      "stateCode": "12",
+      "name": "Longding"
+    },
+    {
+      "code": "235",
+      "stateCode": "12",
+      "name": "Lower Dibang Valley"
+    },
+    {
+      "code": "719",
+      "stateCode": "12",
+      "name": "Lower Siang"
+    },
+    {
+      "code": "236",
+      "stateCode": "12",
+      "name": "Lower Subansiri"
+    },
+    {
+      "code": "678",
+      "stateCode": "12",
+      "name": "Namsai"
+    },
+    {
+      "code": "723",
+      "stateCode": "12",
+      "name": "Pakke Kessang"
+    },
+    {
+      "code": "237",
+      "stateCode": "12",
+      "name": "Papum Pare"
+    },
+    {
+      "code": "725",
+      "stateCode": "12",
+      "name": "Shi Yomi"
+    },
+    {
+      "code": "679",
+      "stateCode": "12",
+      "name": "Siang"
+    },
+    {
+      "code": "238",
+      "stateCode": "12",
+      "name": "Tawang"
+    },
+    {
+      "code": "239",
+      "stateCode": "12",
+      "name": "Tirap"
+    },
+    {
+      "code": "240",
+      "stateCode": "12",
+      "name": "Upper Siang"
+    },
+    {
+      "code": "241",
+      "stateCode": "12",
+      "name": "Upper Subansiri"
+    },
+    {
+      "code": "242",
+      "stateCode": "12",
+      "name": "West Kameng"
+    },
+    {
+      "code": "243",
+      "stateCode": "12",
+      "name": "West Siang"
+    },
+    {
+      "code": "244",
+      "stateCode": "13",
+      "name": "Dimapur"
+    },
+    {
+      "code": "614",
+      "stateCode": "13",
+      "name": "Kiphire"
+    },
+    {
+      "code": "245",
+      "stateCode": "13",
+      "name": "Kohima"
+    },
+    {
+      "code": "615",
+      "stateCode": "13",
+      "name": "Longleng"
+    },
+    {
+      "code": "246",
+      "stateCode": "13",
+      "name": "Mokokchung"
+    },
+    {
+      "code": "247",
+      "stateCode": "13",
+      "name": "Mon"
+    },
+    {
+      "code": "736",
+      "stateCode": "13",
+      "name": "Noklak"
+    },
+    {
+      "code": "613",
+      "stateCode": "13",
+      "name": "Peren"
+    },
+    {
+      "code": "248",
+      "stateCode": "13",
+      "name": "Phek"
+    },
+    {
+      "code": "249",
+      "stateCode": "13",
+      "name": "Tuensang"
+    },
+    {
+      "code": "250",
+      "stateCode": "13",
+      "name": "Wokha"
+    },
+    {
+      "code": "251",
+      "stateCode": "13",
+      "name": "Zunheboto"
+    },
+    {
+      "code": "252",
+      "stateCode": "14",
+      "name": "Bishnupur"
+    },
+    {
+      "code": "253",
+      "stateCode": "14",
+      "name": "Chandel"
+    },
+    {
+      "code": "254",
+      "stateCode": "14",
+      "name": "Churachandpur"
+    },
+    {
+      "code": "255",
+      "stateCode": "14",
+      "name": "Imphal East"
+    },
+    {
+      "code": "256",
+      "stateCode": "14",
+      "name": "Imphal West"
+    },
+    {
+      "code": "713",
+      "stateCode": "14",
+      "name": "Jiribam"
+    },
+    {
+      "code": "711",
+      "stateCode": "14",
+      "name": "Kakching"
+    },
+    {
+      "code": "717",
+      "stateCode": "14",
+      "name": "Kamjong"
+    },
+    {
+      "code": "712",
+      "stateCode": "14",
+      "name": "Kangpokpi"
+    },
+    {
+      "code": "714",
+      "stateCode": "14",
+      "name": "Noney"
+    },
+    {
+      "code": "715",
+      "stateCode": "14",
+      "name": "Pherzawl"
+    },
+    {
+      "code": "257",
+      "stateCode": "14",
+      "name": "Senapati"
+    },
+    {
+      "code": "258",
+      "stateCode": "14",
+      "name": "Tamenglong"
+    },
+    {
+      "code": "716",
+      "stateCode": "14",
+      "name": "Tengnoupal"
+    },
+    {
+      "code": "259",
+      "stateCode": "14",
+      "name": "Thoubal"
+    },
+    {
+      "code": "260",
+      "stateCode": "14",
+      "name": "Ukhrul"
+    },
+    {
+      "code": "261",
+      "stateCode": "15",
+      "name": "Aizawl"
+    },
+    {
+      "code": "262",
+      "stateCode": "15",
+      "name": "Champhai"
+    },
+    {
+      "code": "726",
+      "stateCode": "15",
+      "name": "Hnahthial"
+    },
+    {
+      "code": "728",
+      "stateCode": "15",
+      "name": "Khawzawl"
+    },
+    {
+      "code": "263",
+      "stateCode": "15",
+      "name": "Kolasib"
+    },
+    {
+      "code": "264",
+      "stateCode": "15",
+      "name": "Lawngtlai"
+    },
+    {
+      "code": "265",
+      "stateCode": "15",
+      "name": "Lunglei"
+    },
+    {
+      "code": "266",
+      "stateCode": "15",
+      "name": "Mamit"
+    },
+    {
+      "code": "267",
+      "stateCode": "15",
+      "name": "Saiha"
+    },
+    {
+      "code": "727",
+      "stateCode": "15",
+      "name": "Saitual"
+    },
+    {
+      "code": "268",
+      "stateCode": "15",
+      "name": "Serchhip"
+    },
+    {
+      "code": "269",
+      "stateCode": "16",
+      "name": "Dhalai"
+    },
+    {
+      "code": "654",
+      "stateCode": "16",
+      "name": "Gomati"
+    },
+    {
+      "code": "652",
+      "stateCode": "16",
+      "name": "Khowai"
+    },
+    {
+      "code": "270",
+      "stateCode": "16",
+      "name": "North Tripura"
+    },
+    {
+      "code": "653",
+      "stateCode": "16",
+      "name": "Sepahijala"
+    },
+    {
+      "code": "271",
+      "stateCode": "16",
+      "name": "South Tripura"
+    },
+    {
+      "code": "655",
+      "stateCode": "16",
+      "name": "Unakoti"
+    },
+    {
+      "code": "272",
+      "stateCode": "16",
+      "name": "West Tripura"
+    },
+    {
+      "code": "273",
+      "stateCode": "17",
+      "name": "East Garo Hills"
+    },
+    {
+      "code": "657",
+      "stateCode": "17",
+      "name": "East Jaintia Hills"
+    },
+    {
+      "code": "274",
+      "stateCode": "17",
+      "name": "East Khasi Hills"
+    },
+    {
+      "code": "656",
+      "stateCode": "17",
+      "name": "North Garo Hills"
+    },
+    {
+      "code": "276",
+      "stateCode": "17",
+      "name": "Ri Bhoi"
+    },
+    {
+      "code": "277",
+      "stateCode": "17",
+      "name": "South Garo Hills"
+    },
+    {
+      "code": "663",
+      "stateCode": "17",
+      "name": "South West Garo Hills"
+    },
+    {
+      "code": "658",
+      "stateCode": "17",
+      "name": "South West Khasi Hills"
+    },
+    {
+      "code": "278",
+      "stateCode": "17",
+      "name": "West Garo Hills"
+    },
+    {
+      "code": "275",
+      "stateCode": "17",
+      "name": "West Jaintia Hills"
+    },
+    {
+      "code": "279",
+      "stateCode": "17",
+      "name": "West Khasi Hills"
+    },
+    {
+      "code": "739",
+      "stateCode": "18",
+      "name": "Bajali"
+    },
+    {
+      "code": "616",
+      "stateCode": "18",
+      "name": "Baksa"
+    },
+    {
+      "code": "280",
+      "stateCode": "18",
+      "name": "Barpeta"
+    },
+    {
+      "code": "705",
+      "stateCode": "18",
+      "name": "Biswanath"
+    },
+    {
+      "code": "281",
+      "stateCode": "18",
+      "name": "Bongaigaon"
+    },
+    {
+      "code": "282",
+      "stateCode": "18",
+      "name": "Cachar"
+    },
+    {
+      "code": "708",
+      "stateCode": "18",
+      "name": "Charaideo"
+    },
+    {
+      "code": "612",
+      "stateCode": "18",
+      "name": "Chirang"
+    },
+    {
+      "code": "283",
+      "stateCode": "18",
+      "name": "Darrang"
+    },
+    {
+      "code": "284",
+      "stateCode": "18",
+      "name": "Dhemaji"
+    },
+    {
+      "code": "285",
+      "stateCode": "18",
+      "name": "Dhubri"
+    },
+    {
+      "code": "286",
+      "stateCode": "18",
+      "name": "Dibrugarh"
+    },
+    {
+      "code": "299",
+      "stateCode": "18",
+      "name": "Dima Hasao"
+    },
+    {
+      "code": "287",
+      "stateCode": "18",
+      "name": "Goalpara"
+    },
+    {
+      "code": "288",
+      "stateCode": "18",
+      "name": "Golaghat"
+    },
+    {
+      "code": "289",
+      "stateCode": "18",
+      "name": "Hailakandi"
+    },
+    {
+      "code": "709",
+      "stateCode": "18",
+      "name": "Hojai"
+    },
+    {
+      "code": "290",
+      "stateCode": "18",
+      "name": "Jorhat"
+    },
+    {
+      "code": "291",
+      "stateCode": "18",
+      "name": "Kamrup"
+    },
+    {
+      "code": "618",
+      "stateCode": "18",
+      "name": "Kamrup Metro"
+    },
+    {
+      "code": "292",
+      "stateCode": "18",
+      "name": "Karbi Anglong"
+    },
+    {
+      "code": "293",
+      "stateCode": "18",
+      "name": "Karimganj"
+    },
+    {
+      "code": "294",
+      "stateCode": "18",
+      "name": "Kokrajhar"
+    },
+    {
+      "code": "295",
+      "stateCode": "18",
+      "name": "Lakhimpur"
+    },
+    {
+      "code": "706",
+      "stateCode": "18",
+      "name": "Majuli"
+    },
+    {
+      "code": "296",
+      "stateCode": "18",
+      "name": "Marigaon"
+    },
+    {
+      "code": "297",
+      "stateCode": "18",
+      "name": "Nagaon"
+    },
+    {
+      "code": "298",
+      "stateCode": "18",
+      "name": "Nalbari"
+    },
+    {
+      "code": "300",
+      "stateCode": "18",
+      "name": "Sivasagar"
+    },
+    {
+      "code": "301",
+      "stateCode": "18",
+      "name": "Sonitpur"
+    },
+    {
+      "code": "707",
+      "stateCode": "18",
+      "name": "South Salmara Mancachar"
+    },
+    {
+      "code": "302",
+      "stateCode": "18",
+      "name": "Tinsukia"
+    },
+    {
+      "code": "617",
+      "stateCode": "18",
+      "name": "Udalguri"
+    },
+    {
+      "code": "710",
+      "stateCode": "18",
+      "name": "West Karbi Anglong"
+    },
+    {
+      "code": "303",
+      "stateCode": "19",
+      "name": "24 Paraganas North"
+    },
+    {
+      "code": "304",
+      "stateCode": "19",
+      "name": "24 Paraganas South"
+    },
+    {
+      "code": "664",
+      "stateCode": "19",
+      "name": "Alipurduar"
+    },
+    {
+      "code": "305",
+      "stateCode": "19",
+      "name": "Bankura"
+    },
+    {
+      "code": "307",
+      "stateCode": "19",
+      "name": "Birbhum"
+    },
+    {
+      "code": "308",
+      "stateCode": "19",
+      "name": "Coochbehar"
+    },
+    {
+      "code": "309",
+      "stateCode": "19",
+      "name": "Darjeeling"
+    },
+    {
+      "code": "310",
+      "stateCode": "19",
+      "name": "Dinajpur Dakshin"
+    },
+    {
+      "code": "311",
+      "stateCode": "19",
+      "name": "Dinajpur Uttar"
+    },
+    {
+      "code": "312",
+      "stateCode": "19",
+      "name": "Hooghly"
+    },
+    {
+      "code": "313",
+      "stateCode": "19",
+      "name": "Howrah"
+    },
+    {
+      "code": "314",
+      "stateCode": "19",
+      "name": "Jalpaiguri"
+    },
+    {
+      "code": "703",
+      "stateCode": "19",
+      "name": "Jhargram"
+    },
+    {
+      "code": "702",
+      "stateCode": "19",
+      "name": "Kalimpong"
+    },
+    {
+      "code": "315",
+      "stateCode": "19",
+      "name": "Kolkata"
+    },
+    {
+      "code": "316",
+      "stateCode": "19",
+      "name": "Maldah"
+    },
+    {
+      "code": "317",
+      "stateCode": "19",
+      "name": "Medinipur East"
+    },
+    {
+      "code": "318",
+      "stateCode": "19",
+      "name": "Medinipur West"
+    },
+    {
+      "code": "319",
+      "stateCode": "19",
+      "name": "Murshidabad"
+    },
+    {
+      "code": "320",
+      "stateCode": "19",
+      "name": "Nadia"
+    },
+    {
+      "code": "704",
+      "stateCode": "19",
+      "name": "Paschim Bardhaman"
+    },
+    {
+      "code": "306",
+      "stateCode": "19",
+      "name": "Purba Bardhaman"
+    },
+    {
+      "code": "321",
+      "stateCode": "19",
+      "name": "Purulia"
+    },
+    {
+      "code": "322",
+      "stateCode": "20",
+      "name": "Bokaro"
+    },
+    {
+      "code": "323",
+      "stateCode": "20",
+      "name": "Chatra"
+    },
+    {
+      "code": "324",
+      "stateCode": "20",
+      "name": "Deoghar"
+    },
+    {
+      "code": "325",
+      "stateCode": "20",
+      "name": "Dhanbad"
+    },
+    {
+      "code": "326",
+      "stateCode": "20",
+      "name": "Dumka"
+    },
+    {
+      "code": "327",
+      "stateCode": "20",
+      "name": "East Singhbum"
+    },
+    {
+      "code": "328",
+      "stateCode": "20",
+      "name": "Garhwa"
+    },
+    {
+      "code": "329",
+      "stateCode": "20",
+      "name": "Giridih"
+    },
+    {
+      "code": "330",
+      "stateCode": "20",
+      "name": "Godda"
+    },
+    {
+      "code": "331",
+      "stateCode": "20",
+      "name": "Gumla"
+    },
+    {
+      "code": "332",
+      "stateCode": "20",
+      "name": "Hazaribagh"
+    },
+    {
+      "code": "333",
+      "stateCode": "20",
+      "name": "Jamtara"
+    },
+    {
+      "code": "606",
+      "stateCode": "20",
+      "name": "Khunti"
+    },
+    {
+      "code": "334",
+      "stateCode": "20",
+      "name": "Koderma"
+    },
+    {
+      "code": "335",
+      "stateCode": "20",
+      "name": "Latehar"
+    },
+    {
+      "code": "336",
+      "stateCode": "20",
+      "name": "Lohardaga"
+    },
+    {
+      "code": "337",
+      "stateCode": "20",
+      "name": "Pakur"
+    },
+    {
+      "code": "338",
+      "stateCode": "20",
+      "name": "Palamu"
+    },
+    {
+      "code": "607",
+      "stateCode": "20",
+      "name": "Ramgarh"
+    },
+    {
+      "code": "339",
+      "stateCode": "20",
+      "name": "Ranchi"
+    },
+    {
+      "code": "340",
+      "stateCode": "20",
+      "name": "Sahebganj"
+    },
+    {
+      "code": "341",
+      "stateCode": "20",
+      "name": "Saraikela Kharsawan"
+    },
+    {
+      "code": "342",
+      "stateCode": "20",
+      "name": "Simdega"
+    },
+    {
+      "code": "343",
+      "stateCode": "20",
+      "name": "West Singhbhum"
+    },
+    {
+      "code": "344",
+      "stateCode": "21",
+      "name": "Anugul"
+    },
+    {
+      "code": "345",
+      "stateCode": "21",
+      "name": "Balangir"
+    },
+    {
+      "code": "346",
+      "stateCode": "21",
+      "name": "Baleshwar"
+    },
+    {
+      "code": "347",
+      "stateCode": "21",
+      "name": "Bargarh"
+    },
+    {
+      "code": "348",
+      "stateCode": "21",
+      "name": "Bhadrak"
+    },
+    {
+      "code": "349",
+      "stateCode": "21",
+      "name": "Boudh"
+    },
+    {
+      "code": "350",
+      "stateCode": "21",
+      "name": "Cuttack"
+    },
+    {
+      "code": "351",
+      "stateCode": "21",
+      "name": "Deogarh"
+    },
+    {
+      "code": "352",
+      "stateCode": "21",
+      "name": "Dhenkanal"
+    },
+    {
+      "code": "353",
+      "stateCode": "21",
+      "name": "Gajapati"
+    },
+    {
+      "code": "354",
+      "stateCode": "21",
+      "name": "Ganjam"
+    },
+    {
+      "code": "355",
+      "stateCode": "21",
+      "name": "Jagatsinghapur"
+    },
+    {
+      "code": "356",
+      "stateCode": "21",
+      "name": "Jajapur"
+    },
+    {
+      "code": "357",
+      "stateCode": "21",
+      "name": "Jharsuguda"
+    },
+    {
+      "code": "358",
+      "stateCode": "21",
+      "name": "Kalahandi"
+    },
+    {
+      "code": "359",
+      "stateCode": "21",
+      "name": "Kandhamal"
+    },
+    {
+      "code": "360",
+      "stateCode": "21",
+      "name": "Kendrapara"
+    },
+    {
+      "code": "361",
+      "stateCode": "21",
+      "name": "Kendujhar"
+    },
+    {
+      "code": "362",
+      "stateCode": "21",
+      "name": "Khordha"
+    },
+    {
+      "code": "363",
+      "stateCode": "21",
+      "name": "Koraput"
+    },
+    {
+      "code": "364",
+      "stateCode": "21",
+      "name": "Malkangiri"
+    },
+    {
+      "code": "365",
+      "stateCode": "21",
+      "name": "Mayurbhanj"
+    },
+    {
+      "code": "366",
+      "stateCode": "21",
+      "name": "Nabarangpur"
+    },
+    {
+      "code": "367",
+      "stateCode": "21",
+      "name": "Nayagarh"
+    },
+    {
+      "code": "368",
+      "stateCode": "21",
+      "name": "Nuapada"
+    },
+    {
+      "code": "369",
+      "stateCode": "21",
+      "name": "Puri"
+    },
+    {
+      "code": "370",
+      "stateCode": "21",
+      "name": "Rayagada"
+    },
+    {
+      "code": "371",
+      "stateCode": "21",
+      "name": "Sambalpur"
+    },
+    {
+      "code": "372",
+      "stateCode": "21",
+      "name": "Sonepur"
+    },
+    {
+      "code": "373",
+      "stateCode": "21",
+      "name": "Sundargarh"
+    },
+    {
+      "code": "646",
+      "stateCode": "22",
+      "name": "Balod"
+    },
+    {
+      "code": "644",
+      "stateCode": "22",
+      "name": "Baloda Bazar"
+    },
+    {
+      "code": "649",
+      "stateCode": "22",
+      "name": "Balrampur"
+    },
+    {
+      "code": "374",
+      "stateCode": "22",
+      "name": "Bastar"
+    },
+    {
+      "code": "650",
+      "stateCode": "22",
+      "name": "Bemetara"
+    },
+    {
+      "code": "636",
+      "stateCode": "22",
+      "name": "Bijapur"
+    },
+    {
+      "code": "375",
+      "stateCode": "22",
+      "name": "Bilaspur"
+    },
+    {
+      "code": "376",
+      "stateCode": "22",
+      "name": "Dantewada"
+    },
+    {
+      "code": "377",
+      "stateCode": "22",
+      "name": "Dhamtari"
+    },
+    {
+      "code": "378",
+      "stateCode": "22",
+      "name": "Durg"
+    },
+    {
+      "code": "645",
+      "stateCode": "22",
+      "name": "Gariyaband"
+    },
+    {
+      "code": "734",
+      "stateCode": "22",
+      "name": "Gaurella Pendra Marwahi"
+    },
+    {
+      "code": "379",
+      "stateCode": "22",
+      "name": "Janjgir-Champa"
+    },
+    {
+      "code": "380",
+      "stateCode": "22",
+      "name": "Jashpur"
+    },
+    {
+      "code": "382",
+      "stateCode": "22",
+      "name": "Kabirdham"
+    },
+    {
+      "code": "381",
+      "stateCode": "22",
+      "name": "Kanker"
+    },
+    {
+      "code": "643",
+      "stateCode": "22",
+      "name": "Kondagaon"
+    },
+    {
+      "code": "383",
+      "stateCode": "22",
+      "name": "Korba"
+    },
+    {
+      "code": "384",
+      "stateCode": "22",
+      "name": "Korea"
+    },
+    {
+      "code": "385",
+      "stateCode": "22",
+      "name": "Mahasamund"
+    },
+    {
+      "code": "647",
+      "stateCode": "22",
+      "name": "Mungeli"
+    },
+    {
+      "code": "637",
+      "stateCode": "22",
+      "name": "Narayanpur"
+    },
+    {
+      "code": "386",
+      "stateCode": "22",
+      "name": "Raigarh"
+    },
+    {
+      "code": "387",
+      "stateCode": "22",
+      "name": "Raipur"
+    },
+    {
+      "code": "388",
+      "stateCode": "22",
+      "name": "Rajnandgaon"
+    },
+    {
+      "code": "642",
+      "stateCode": "22",
+      "name": "Sukma"
+    },
+    {
+      "code": "648",
+      "stateCode": "22",
+      "name": "Surajpur"
+    },
+    {
+      "code": "389",
+      "stateCode": "22",
+      "name": "Surguja"
+    },
+    {
+      "code": "667",
+      "stateCode": "23",
+      "name": "Agar Malwa"
+    },
+    {
+      "code": "639",
+      "stateCode": "23",
+      "name": "Alirajpur"
+    },
+    {
+      "code": "390",
+      "stateCode": "23",
+      "name": "Anuppur"
+    },
+    {
+      "code": "391",
+      "stateCode": "23",
+      "name": "Ashoknagar"
+    },
+    {
+      "code": "392",
+      "stateCode": "23",
+      "name": "Balaghat"
+    },
+    {
+      "code": "393",
+      "stateCode": "23",
+      "name": "Barwani"
+    },
+    {
+      "code": "394",
+      "stateCode": "23",
+      "name": "Betul"
+    },
+    {
+      "code": "395",
+      "stateCode": "23",
+      "name": "Bhind"
+    },
+    {
+      "code": "396",
+      "stateCode": "23",
+      "name": "Bhopal"
+    },
+    {
+      "code": "397",
+      "stateCode": "23",
+      "name": "Burhanpur"
+    },
+    {
+      "code": "398",
+      "stateCode": "23",
+      "name": "Chhatarpur"
+    },
+    {
+      "code": "399",
+      "stateCode": "23",
+      "name": "Chhindwara"
+    },
+    {
+      "code": "400",
+      "stateCode": "23",
+      "name": "Damoh"
+    },
+    {
+      "code": "401",
+      "stateCode": "23",
+      "name": "Datia"
+    },
+    {
+      "code": "402",
+      "stateCode": "23",
+      "name": "Dewas"
+    },
+    {
+      "code": "403",
+      "stateCode": "23",
+      "name": "Dhar"
+    },
+    {
+      "code": "404",
+      "stateCode": "23",
+      "name": "Dindori"
+    },
+    {
+      "code": "405",
+      "stateCode": "23",
+      "name": "East Nimar"
+    },
+    {
+      "code": "406",
+      "stateCode": "23",
+      "name": "Guna"
+    },
+    {
+      "code": "407",
+      "stateCode": "23",
+      "name": "Gwalior"
+    },
+    {
+      "code": "408",
+      "stateCode": "23",
+      "name": "Harda"
+    },
+    {
+      "code": "409",
+      "stateCode": "23",
+      "name": "Hoshangabad"
+    },
+    {
+      "code": "410",
+      "stateCode": "23",
+      "name": "Indore"
+    },
+    {
+      "code": "411",
+      "stateCode": "23",
+      "name": "Jabalpur"
+    },
+    {
+      "code": "412",
+      "stateCode": "23",
+      "name": "Jhabua"
+    },
+    {
+      "code": "413",
+      "stateCode": "23",
+      "name": "Katni"
+    },
+    {
+      "code": "414",
+      "stateCode": "23",
+      "name": "Khargone"
+    },
+    {
+      "code": "415",
+      "stateCode": "23",
+      "name": "Mandla"
+    },
+    {
+      "code": "416",
+      "stateCode": "23",
+      "name": "Mandsaur"
+    },
+    {
+      "code": "417",
+      "stateCode": "23",
+      "name": "Morena"
+    },
+    {
+      "code": "418",
+      "stateCode": "23",
+      "name": "Narsinghpur"
+    },
+    {
+      "code": "419",
+      "stateCode": "23",
+      "name": "Neemuch"
+    },
+    {
+      "code": "722",
+      "stateCode": "23",
+      "name": "Niwari"
+    },
+    {
+      "code": "420",
+      "stateCode": "23",
+      "name": "Panna"
+    },
+    {
+      "code": "421",
+      "stateCode": "23",
+      "name": "Raisen"
+    },
+    {
+      "code": "422",
+      "stateCode": "23",
+      "name": "Rajgarh"
+    },
+    {
+      "code": "423",
+      "stateCode": "23",
+      "name": "Ratlam"
+    },
+    {
+      "code": "424",
+      "stateCode": "23",
+      "name": "Rewa"
+    },
+    {
+      "code": "425",
+      "stateCode": "23",
+      "name": "Sagar"
+    },
+    {
+      "code": "426",
+      "stateCode": "23",
+      "name": "Satna"
+    },
+    {
+      "code": "427",
+      "stateCode": "23",
+      "name": "Sehore"
+    },
+    {
+      "code": "428",
+      "stateCode": "23",
+      "name": "Seoni"
+    },
+    {
+      "code": "429",
+      "stateCode": "23",
+      "name": "Shahdol"
+    },
+    {
+      "code": "430",
+      "stateCode": "23",
+      "name": "Shajapur"
+    },
+    {
+      "code": "431",
+      "stateCode": "23",
+      "name": "Sheopur"
+    },
+    {
+      "code": "432",
+      "stateCode": "23",
+      "name": "Shivpuri"
+    },
+    {
+      "code": "433",
+      "stateCode": "23",
+      "name": "Sidhi"
+    },
+    {
+      "code": "638",
+      "stateCode": "23",
+      "name": "Singrauli"
+    },
+    {
+      "code": "434",
+      "stateCode": "23",
+      "name": "Tikamgarh"
+    },
+    {
+      "code": "435",
+      "stateCode": "23",
+      "name": "Ujjain"
+    },
+    {
+      "code": "436",
+      "stateCode": "23",
+      "name": "Umaria"
+    },
+    {
+      "code": "437",
+      "stateCode": "23",
+      "name": "Vidisha"
+    },
+    {
+      "code": "438",
+      "stateCode": "24",
+      "name": "Ahmadabad"
+    },
+    {
+      "code": "439",
+      "stateCode": "24",
+      "name": "Amreli"
+    },
+    {
+      "code": "440",
+      "stateCode": "24",
+      "name": "Anand"
+    },
+    {
+      "code": "672",
+      "stateCode": "24",
+      "name": "Arvalli"
+    },
+    {
+      "code": "441",
+      "stateCode": "24",
+      "name": "Banas Kantha"
+    },
+    {
+      "code": "442",
+      "stateCode": "24",
+      "name": "Bharuch"
+    },
+    {
+      "code": "443",
+      "stateCode": "24",
+      "name": "Bhavnagar"
+    },
+    {
+      "code": "676",
+      "stateCode": "24",
+      "name": "Botad"
+    },
+    {
+      "code": "668",
+      "stateCode": "24",
+      "name": "Chhotaudepur"
+    },
+    {
+      "code": "444",
+      "stateCode": "24",
+      "name": "Dang"
+    },
+    {
+      "code": "674",
+      "stateCode": "24",
+      "name": "Devbhumi Dwarka"
+    },
+    {
+      "code": "445",
+      "stateCode": "24",
+      "name": "Dohad"
+    },
+    {
+      "code": "446",
+      "stateCode": "24",
+      "name": "Gandhinagar"
+    },
+    {
+      "code": "675",
+      "stateCode": "24",
+      "name": "Gir Somnath"
+    },
+    {
+      "code": "447",
+      "stateCode": "24",
+      "name": "Jamnagar"
+    },
+    {
+      "code": "448",
+      "stateCode": "24",
+      "name": "Junagadh"
+    },
+    {
+      "code": "449",
+      "stateCode": "24",
+      "name": "Kachchh"
+    },
+    {
+      "code": "450",
+      "stateCode": "24",
+      "name": "Kheda"
+    },
+    {
+      "code": "451",
+      "stateCode": "24",
+      "name": "Mahesana"
+    },
+    {
+      "code": "669",
+      "stateCode": "24",
+      "name": "Mahisagar"
+    },
+    {
+      "code": "673",
+      "stateCode": "24",
+      "name": "Morbi"
+    },
+    {
+      "code": "452",
+      "stateCode": "24",
+      "name": "Narmada"
+    },
+    {
+      "code": "453",
+      "stateCode": "24",
+      "name": "Navsari"
+    },
+    {
+      "code": "454",
+      "stateCode": "24",
+      "name": "Panch Mahals"
+    },
+    {
+      "code": "455",
+      "stateCode": "24",
+      "name": "Patan"
+    },
+    {
+      "code": "456",
+      "stateCode": "24",
+      "name": "Porbandar"
+    },
+    {
+      "code": "457",
+      "stateCode": "24",
+      "name": "Rajkot"
+    },
+    {
+      "code": "458",
+      "stateCode": "24",
+      "name": "Sabar Kantha"
+    },
+    {
+      "code": "459",
+      "stateCode": "24",
+      "name": "Surat"
+    },
+    {
+      "code": "460",
+      "stateCode": "24",
+      "name": "Surendranagar"
+    },
+    {
+      "code": "641",
+      "stateCode": "24",
+      "name": "Tapi"
+    },
+    {
+      "code": "461",
+      "stateCode": "24",
+      "name": "Vadodara"
+    },
+    {
+      "code": "462",
+      "stateCode": "24",
+      "name": "Valsad"
+    },
+    {
+      "code": "466",
+      "stateCode": "27",
+      "name": "Ahmednagar"
+    },
+    {
+      "code": "467",
+      "stateCode": "27",
+      "name": "Akola"
+    },
+    {
+      "code": "468",
+      "stateCode": "27",
+      "name": "Amravati"
+    },
+    {
+      "code": "469",
+      "stateCode": "27",
+      "name": "Aurangabad"
+    },
+    {
+      "code": "470",
+      "stateCode": "27",
+      "name": "Beed"
+    },
+    {
+      "code": "471",
+      "stateCode": "27",
+      "name": "Bhandara"
+    },
+    {
+      "code": "472",
+      "stateCode": "27",
+      "name": "Buldhana"
+    },
+    {
+      "code": "473",
+      "stateCode": "27",
+      "name": "Chandrapur"
+    },
+    {
+      "code": "474",
+      "stateCode": "27",
+      "name": "Dhule"
+    },
+    {
+      "code": "475",
+      "stateCode": "27",
+      "name": "Gadchiroli"
+    },
+    {
+      "code": "476",
+      "stateCode": "27",
+      "name": "Gondia"
+    },
+    {
+      "code": "477",
+      "stateCode": "27",
+      "name": "Hingoli"
+    },
+    {
+      "code": "478",
+      "stateCode": "27",
+      "name": "Jalgaon"
+    },
+    {
+      "code": "479",
+      "stateCode": "27",
+      "name": "Jalna"
+    },
+    {
+      "code": "480",
+      "stateCode": "27",
+      "name": "Kolhapur"
+    },
+    {
+      "code": "481",
+      "stateCode": "27",
+      "name": "Latur"
+    },
+    {
+      "code": "482",
+      "stateCode": "27",
+      "name": "Mumbai"
+    },
+    {
+      "code": "483",
+      "stateCode": "27",
+      "name": "Mumbai Suburban"
+    },
+    {
+      "code": "484",
+      "stateCode": "27",
+      "name": "Nagpur"
+    },
+    {
+      "code": "485",
+      "stateCode": "27",
+      "name": "Nanded"
+    },
+    {
+      "code": "486",
+      "stateCode": "27",
+      "name": "Nandurbar"
+    },
+    {
+      "code": "487",
+      "stateCode": "27",
+      "name": "Nashik"
+    },
+    {
+      "code": "488",
+      "stateCode": "27",
+      "name": "Osmanabad"
+    },
+    {
+      "code": "665",
+      "stateCode": "27",
+      "name": "Palghar"
+    },
+    {
+      "code": "489",
+      "stateCode": "27",
+      "name": "Parbhani"
+    },
+    {
+      "code": "490",
+      "stateCode": "27",
+      "name": "Pune"
+    },
+    {
+      "code": "491",
+      "stateCode": "27",
+      "name": "Raigad"
+    },
+    {
+      "code": "492",
+      "stateCode": "27",
+      "name": "Ratnagiri"
+    },
+    {
+      "code": "493",
+      "stateCode": "27",
+      "name": "Sangli"
+    },
+    {
+      "code": "494",
+      "stateCode": "27",
+      "name": "Satara"
+    },
+    {
+      "code": "495",
+      "stateCode": "27",
+      "name": "Sindhudurg"
+    },
+    {
+      "code": "496",
+      "stateCode": "27",
+      "name": "Solapur"
+    },
+    {
+      "code": "497",
+      "stateCode": "27",
+      "name": "Thane"
+    },
+    {
+      "code": "498",
+      "stateCode": "27",
+      "name": "Wardha"
+    },
+    {
+      "code": "499",
+      "stateCode": "27",
+      "name": "Washim"
+    },
+    {
+      "code": "500",
+      "stateCode": "27",
+      "name": "Yavatmal"
+    },
+    {
+      "code": "502",
+      "stateCode": "28",
+      "name": "Anantapur"
+    },
+    {
+      "code": "503",
+      "stateCode": "28",
+      "name": "Chittoor"
+    },
+    {
+      "code": "505",
+      "stateCode": "28",
+      "name": "East Godavari"
+    },
+    {
+      "code": "506",
+      "stateCode": "28",
+      "name": "Guntur"
+    },
+    {
+      "code": "510",
+      "stateCode": "28",
+      "name": "Krishna"
+    },
+    {
+      "code": "511",
+      "stateCode": "28",
+      "name": "Kurnool"
+    },
+    {
+      "code": "517",
+      "stateCode": "28",
+      "name": "Prakasam"
+    },
+    {
+      "code": "515",
+      "stateCode": "28",
+      "name": "Spsr Nellore"
+    },
+    {
+      "code": "519",
+      "stateCode": "28",
+      "name": "Srikakulam"
+    },
+    {
+      "code": "520",
+      "stateCode": "28",
+      "name": "Visakhapatanam"
+    },
+    {
+      "code": "521",
+      "stateCode": "28",
+      "name": "Vizianagaram"
+    },
+    {
+      "code": "523",
+      "stateCode": "28",
+      "name": "West Godavari"
+    },
+    {
+      "code": "504",
+      "stateCode": "28",
+      "name": "Y.s.r."
+    },
+    {
+      "code": "524",
+      "stateCode": "29",
+      "name": "Bagalkote"
+    },
+    {
+      "code": "528",
+      "stateCode": "29",
+      "name": "Ballari"
+    },
+    {
+      "code": "527",
+      "stateCode": "29",
+      "name": "Belagavi"
+    },
+    {
+      "code": "526",
+      "stateCode": "29",
+      "name": "Bengaluru Rural"
+    },
+    {
+      "code": "525",
+      "stateCode": "29",
+      "name": "Bengaluru Urban"
+    },
+    {
+      "code": "529",
+      "stateCode": "29",
+      "name": "Bidar"
+    },
+    {
+      "code": "531",
+      "stateCode": "29",
+      "name": "Chamarajanagara"
+    },
+    {
+      "code": "630",
+      "stateCode": "29",
+      "name": "Chikkaballapura"
+    },
+    {
+      "code": "532",
+      "stateCode": "29",
+      "name": "Chikkamagaluru"
+    },
+    {
+      "code": "533",
+      "stateCode": "29",
+      "name": "Chitradurga"
+    },
+    {
+      "code": "534",
+      "stateCode": "29",
+      "name": "Dakshina Kannada"
+    },
+    {
+      "code": "535",
+      "stateCode": "29",
+      "name": "Davangere"
+    },
+    {
+      "code": "536",
+      "stateCode": "29",
+      "name": "Dharwad"
+    },
+    {
+      "code": "537",
+      "stateCode": "29",
+      "name": "Gadag"
+    },
+    {
+      "code": "539",
+      "stateCode": "29",
+      "name": "Hassan"
+    },
+    {
+      "code": "540",
+      "stateCode": "29",
+      "name": "Haveri"
+    },
+    {
+      "code": "538",
+      "stateCode": "29",
+      "name": "Kalaburagi"
+    },
+    {
+      "code": "541",
+      "stateCode": "29",
+      "name": "Kodagu"
+    },
+    {
+      "code": "542",
+      "stateCode": "29",
+      "name": "Kolar"
+    },
+    {
+      "code": "543",
+      "stateCode": "29",
+      "name": "Koppal"
+    },
+    {
+      "code": "544",
+      "stateCode": "29",
+      "name": "Mandya"
+    },
+    {
+      "code": "545",
+      "stateCode": "29",
+      "name": "Mysuru"
+    },
+    {
+      "code": "546",
+      "stateCode": "29",
+      "name": "Raichur"
+    },
+    {
+      "code": "631",
+      "stateCode": "29",
+      "name": "Ramanagara"
+    },
+    {
+      "code": "547",
+      "stateCode": "29",
+      "name": "Shivamogga"
+    },
+    {
+      "code": "548",
+      "stateCode": "29",
+      "name": "Tumakuru"
+    },
+    {
+      "code": "549",
+      "stateCode": "29",
+      "name": "Udupi"
+    },
+    {
+      "code": "550",
+      "stateCode": "29",
+      "name": "Uttara Kannada"
+    },
+    {
+      "code": "738",
+      "stateCode": "29",
+      "name": "Vijayanagar"
+    },
+    {
+      "code": "530",
+      "stateCode": "29",
+      "name": "Vijayapura"
+    },
+    {
+      "code": "635",
+      "stateCode": "29",
+      "name": "Yadgir"
+    },
+    {
+      "code": "551",
+      "stateCode": "30",
+      "name": "North Goa"
+    },
+    {
+      "code": "552",
+      "stateCode": "30",
+      "name": "South Goa"
+    },
+    {
+      "code": "553",
+      "stateCode": "31",
+      "name": "Lakshadweep District"
+    },
+    {
+      "code": "554",
+      "stateCode": "32",
+      "name": "Alappuzha"
+    },
+    {
+      "code": "555",
+      "stateCode": "32",
+      "name": "Ernakulam"
+    },
+    {
+      "code": "556",
+      "stateCode": "32",
+      "name": "Idukki"
+    },
+    {
+      "code": "557",
+      "stateCode": "32",
+      "name": "Kannur"
+    },
+    {
+      "code": "558",
+      "stateCode": "32",
+      "name": "Kasaragod"
+    },
+    {
+      "code": "559",
+      "stateCode": "32",
+      "name": "Kollam"
+    },
+    {
+      "code": "560",
+      "stateCode": "32",
+      "name": "Kottayam"
+    },
+    {
+      "code": "561",
+      "stateCode": "32",
+      "name": "Kozhikode"
+    },
+    {
+      "code": "562",
+      "stateCode": "32",
+      "name": "Malappuram"
+    },
+    {
+      "code": "563",
+      "stateCode": "32",
+      "name": "Palakkad"
+    },
+    {
+      "code": "564",
+      "stateCode": "32",
+      "name": "Pathanamthitta"
+    },
+    {
+      "code": "565",
+      "stateCode": "32",
+      "name": "Thiruvananthapuram"
+    },
+    {
+      "code": "566",
+      "stateCode": "32",
+      "name": "Thrissur"
+    },
+    {
+      "code": "567",
+      "stateCode": "32",
+      "name": "Wayanad"
+    },
+    {
+      "code": "610",
+      "stateCode": "33",
+      "name": "Ariyalur"
+    },
+    {
+      "code": "730",
+      "stateCode": "33",
+      "name": "Chengalpattu"
+    },
+    {
+      "code": "568",
+      "stateCode": "33",
+      "name": "Chennai"
+    },
+    {
+      "code": "569",
+      "stateCode": "33",
+      "name": "Coimbatore"
+    },
+    {
+      "code": "570",
+      "stateCode": "33",
+      "name": "Cuddalore"
+    },
+    {
+      "code": "571",
+      "stateCode": "33",
+      "name": "Dharmapuri"
+    },
+    {
+      "code": "572",
+      "stateCode": "33",
+      "name": "Dindigul"
+    },
+    {
+      "code": "573",
+      "stateCode": "33",
+      "name": "Erode"
+    },
+    {
+      "code": "729",
+      "stateCode": "33",
+      "name": "Kallakurichi"
+    },
+    {
+      "code": "574",
+      "stateCode": "33",
+      "name": "Kanchipuram"
+    },
+    {
+      "code": "575",
+      "stateCode": "33",
+      "name": "Kanniyakumari"
+    },
+    {
+      "code": "576",
+      "stateCode": "33",
+      "name": "Karur"
+    },
+    {
+      "code": "577",
+      "stateCode": "33",
+      "name": "Krishnagiri"
+    },
+    {
+      "code": "578",
+      "stateCode": "33",
+      "name": "Madurai"
+    },
+    {
+      "code": "735",
+      "stateCode": "33",
+      "name": "Mayiladuthurai"
+    },
+    {
+      "code": "579",
+      "stateCode": "33",
+      "name": "Nagapattinam"
+    },
+    {
+      "code": "580",
+      "stateCode": "33",
+      "name": "Namakkal"
+    },
+    {
+      "code": "581",
+      "stateCode": "33",
+      "name": "Perambalur"
+    },
+    {
+      "code": "582",
+      "stateCode": "33",
+      "name": "Pudukkottai"
+    },
+    {
+      "code": "583",
+      "stateCode": "33",
+      "name": "Ramanathapuram"
+    },
+    {
+      "code": "731",
+      "stateCode": "33",
+      "name": "Ranipet"
+    },
+    {
+      "code": "584",
+      "stateCode": "33",
+      "name": "Salem"
+    },
+    {
+      "code": "585",
+      "stateCode": "33",
+      "name": "Sivaganga"
+    },
+    {
+      "code": "733",
+      "stateCode": "33",
+      "name": "Tenkasi"
+    },
+    {
+      "code": "586",
+      "stateCode": "33",
+      "name": "Thanjavur"
+    },
+    {
+      "code": "587",
+      "stateCode": "33",
+      "name": "The Nilgiris"
+    },
+    {
+      "code": "588",
+      "stateCode": "33",
+      "name": "Theni"
+    },
+    {
+      "code": "589",
+      "stateCode": "33",
+      "name": "Thiruvallur"
+    },
+    {
+      "code": "590",
+      "stateCode": "33",
+      "name": "Thiruvarur"
+    },
+    {
+      "code": "591",
+      "stateCode": "33",
+      "name": "Tiruchirappalli"
+    },
+    {
+      "code": "592",
+      "stateCode": "33",
+      "name": "Tirunelveli"
+    },
+    {
+      "code": "732",
+      "stateCode": "33",
+      "name": "Tirupathur"
+    },
+    {
+      "code": "634",
+      "stateCode": "33",
+      "name": "Tiruppur"
+    },
+    {
+      "code": "593",
+      "stateCode": "33",
+      "name": "Tiruvannamalai"
+    },
+    {
+      "code": "594",
+      "stateCode": "33",
+      "name": "Tuticorin"
+    },
+    {
+      "code": "595",
+      "stateCode": "33",
+      "name": "Vellore"
+    },
+    {
+      "code": "596",
+      "stateCode": "33",
+      "name": "Villupuram"
+    },
+    {
+      "code": "597",
+      "stateCode": "33",
+      "name": "Virudhunagar"
+    },
+    {
+      "code": "598",
+      "stateCode": "34",
+      "name": "Karaikal"
+    },
+    {
+      "code": "599",
+      "stateCode": "34",
+      "name": "Mahe"
+    },
+    {
+      "code": "600",
+      "stateCode": "34",
+      "name": "Pondicherry"
+    },
+    {
+      "code": "601",
+      "stateCode": "34",
+      "name": "Yanam"
+    },
+    {
+      "code": "603",
+      "stateCode": "35",
+      "name": "Nicobars"
+    },
+    {
+      "code": "632",
+      "stateCode": "35",
+      "name": "North and Middle Andaman"
+    },
+    {
+      "code": "602",
+      "stateCode": "35",
+      "name": "South Andamans"
+    },
+    {
+      "code": "501",
+      "stateCode": "36",
+      "name": "Adilabad"
+    },
+    {
+      "code": "690",
+      "stateCode": "36",
+      "name": "Bhadradri Kothagudem"
+    },
+    {
+      "code": "686",
+      "stateCode": "36",
+      "name": "Hanumakonda"
+    },
+    {
+      "code": "507",
+      "stateCode": "36",
+      "name": "Hyderabad"
+    },
+    {
+      "code": "681",
+      "stateCode": "36",
+      "name": "Jagitial"
+    },
+    {
+      "code": "689",
+      "stateCode": "36",
+      "name": "Jangoan"
+    },
+    {
+      "code": "687",
+      "stateCode": "36",
+      "name": "Jayashankar Bhupalapally"
+    },
+    {
+      "code": "695",
+      "stateCode": "36",
+      "name": "Jogulamba Gadwal"
+    },
+    {
+      "code": "685",
+      "stateCode": "36",
+      "name": "Kamareddy"
+    },
+    {
+      "code": "508",
+      "stateCode": "36",
+      "name": "Karimnagar"
+    },
+    {
+      "code": "509",
+      "stateCode": "36",
+      "name": "Khammam"
+    },
+    {
+      "code": "699",
+      "stateCode": "36",
+      "name": "Kumuram Bheem Asifabad"
+    },
+    {
+      "code": "688",
+      "stateCode": "36",
+      "name": "Mahabubabad"
+    },
+    {
+      "code": "512",
+      "stateCode": "36",
+      "name": "Mahabubnagar"
+    },
+    {
+      "code": "684",
+      "stateCode": "36",
+      "name": "Mancherial"
+    },
+    {
+      "code": "513",
+      "stateCode": "36",
+      "name": "Medak"
+    },
+    {
+      "code": "700",
+      "stateCode": "36",
+      "name": "Medchal Malkajgiri"
+    },
+    {
+      "code": "720",
+      "stateCode": "36",
+      "name": "Mulugu"
+    },
+    {
+      "code": "694",
+      "stateCode": "36",
+      "name": "Nagarkurnool"
+    },
+    {
+      "code": "514",
+      "stateCode": "36",
+      "name": "Nalgonda"
+    },
+    {
+      "code": "721",
+      "stateCode": "36",
+      "name": "Narayanpet"
+    },
+    {
+      "code": "680",
+      "stateCode": "36",
+      "name": "Nirmal"
+    },
+    {
+      "code": "516",
+      "stateCode": "36",
+      "name": "Nizamabad"
+    },
+    {
+      "code": "682",
+      "stateCode": "36",
+      "name": "Peddapalli"
+    },
+    {
+      "code": "683",
+      "stateCode": "36",
+      "name": "Rajanna Sircilla"
+    },
+    {
+      "code": "518",
+      "stateCode": "36",
+      "name": "Ranga Reddy"
+    },
+    {
+      "code": "691",
+      "stateCode": "36",
+      "name": "Sangareddy"
+    },
+    {
+      "code": "692",
+      "stateCode": "36",
+      "name": "Siddipet"
+    },
+    {
+      "code": "696",
+      "stateCode": "36",
+      "name": "Suryapet"
+    },
+    {
+      "code": "698",
+      "stateCode": "36",
+      "name": "Vikarabad"
+    },
+    {
+      "code": "693",
+      "stateCode": "36",
+      "name": "Wanaparthy"
+    },
+    {
+      "code": "522",
+      "stateCode": "36",
+      "name": "Warangal"
+    },
+    {
+      "code": "697",
+      "stateCode": "36",
+      "name": "Yadadri Bhuvanagiri"
+    },
+    {
+      "code": "6",
+      "stateCode": "37",
+      "name": "Kargil"
+    },
+    {
+      "code": "9",
+      "stateCode": "37",
+      "name": "Leh Ladakh"
+    },
+    {
+      "code": "465",
+      "stateCode": "38",
+      "name": "Dadra and Nagar Haveli"
+    },
+    {
+      "code": "463",
+      "stateCode": "38",
+      "name": "Daman"
+    },
+    {
+      "code": "464",
+      "stateCode": "38",
+      "name": "Diu"
+    }
+  ]
+}

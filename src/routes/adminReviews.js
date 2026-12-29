@@ -37,9 +37,9 @@ router.get('/', async (req, res) => {
 // ── PATCH /api/admin/reviews/:id/status (compat + unified moderation) ─────────
 router.patch('/:id/status', async (req, res) => {
   try {
-    const { status, rejectionReason } = req.body || {};
+    const { status, rejectionReason, reason } = req.body || {};
     const review = await moderateReviewStatus(req.params.id, status, {
-      reason: rejectionReason,
+      reason: rejectionReason || reason || '',
       adminId: req.user?._id,
     });
     const stats = await getReviewStats();

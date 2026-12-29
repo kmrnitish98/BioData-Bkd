@@ -3,15 +3,14 @@ const crypto = require('crypto');
 const rateLimit = require('express-rate-limit');
 const { z } = require('zod');
 const TrustOtp = require('../models/TrustOtp');
-const ContactEnquiry = require('../models/ContactEnquiry');
 const {
   getPublicReviews,
   createVerifiedPendingReview,
 } = require('../services/reviewService');
+const { createAndNotifyEnquiry } = require('../services/contactService');
 const {
   sendEmail,
   getOtpVerificationHtml,
-  getContactEnquiryNotificationHtml,
 } = require('../utils/sendEmail');
 
 const router = express.Router();
@@ -19,9 +18,6 @@ const router = express.Router();
 const OTP_TTL_MS = 10 * 60 * 1000; // 10 minutes
 const RESEND_COOLDOWN_MS = 45 * 1000; // 45 seconds
 const MAX_OTP_ATTEMPTS = 5;
-
-const ALLOWED_TOPICS = ['Biodata', 'PDF Download', 'Templates', 'Login', 'Privacy', 'Other'];
-const ALLOWED_LANGUAGES = ['Hindi', 'English', 'Hinglish'];
 
 const hashOtp = (otp) => {
   const secret = process.env.JWT_SECRET || 'aguaa-trust-secret';
@@ -117,7 +113,7 @@ async function verifyAndConsumeOtp({ id, email, mode, code }) {
       attempts: { $lt: otpDoc.maxAttempts || MAX_OTP_ATTEMPTS },
     },
     { $set: { used: true } },
-    { new: true }
+    { returnDocument: 'after' }
   );
 
   if (!consumed) {
@@ -238,6 +234,9 @@ router.post('/submit', submitLimiter, async (req, res) => {
           return res.status(400).json({ message: 'Star rating must be between 1 and 5.' });
         }
       }
+    } else if (message.trim().length < 10) {
+      // Validate help message length BEFORE consuming one-time OTP
+      return res.status(400).json({ message: 'Message must be at least 10 characters.' });
     }
 
     const verification = await verifyAndConsumeOtp({ id, email, mode, code });
@@ -262,62 +261,25 @@ router.post('/submit', submitLimiter, async (req, res) => {
     }
 
     // mode === 'help'
-    const rawTopic = (parsed.data.topic || 'Other').trim();
-    const matchedTopic =
-      ALLOWED_TOPICS.find((t) => t.toLowerCase() === rawTopic.toLowerCase()) || 'Other';
-    const rawLang = (parsed.data.language || 'English').trim();
-    const matchedLang =
-      ALLOWED_LANGUAGES.find((l) => l.toLowerCase() === rawLang.toLowerCase()) || 'English';
-
-    const subject = `[Help · ${matchedTopic}] (${matchedLang})`;
-
-    const recentDup = await ContactEnquiry.findOne({
-      email,
-      subject,
-      message,
-      createdAt: { $gte: new Date(Date.now() - 60 * 1000) },
-    });
-    if (recentDup) {
-      return res.status(200).json({ ok: true, id: recentDup._id });
-    }
-
-    const enquiry = await ContactEnquiry.create({
+    const { enquiry, duplicate } = await createAndNotifyEnquiry({
       name: email.split('@')[0].slice(0, 80) || 'AGUAA User',
       email,
-      subject,
+      phone: '',
+      topic: parsed.data.topic || 'Other',
+      subject: parsed.data.topic || 'Help Question',
+      preferredLanguage: parsed.data.language || 'English',
       message,
-      status: 'New',
+      emailVerified: true,
+      userId: null,
+      source: 'Floating Help Widget',
     });
 
-    const adminEmailRecipient = process.env.ADMIN_NOTIFICATION_EMAIL || 'digitalyodha98@gmail.com';
-    const submissionTime =
-      new Date().toLocaleString('en-IN', {
-        timeZone: 'Asia/Kolkata',
-        dateStyle: 'medium',
-        timeStyle: 'short',
-      }) + ' IST';
-
-    try {
-      await sendEmail({
-        email: adminEmailRecipient,
-        subject: `[Aguaa Help] ${matchedTopic} (${matchedLang})`,
-        message: `Help enquiry from ${email} (verified)\nTopic: ${matchedTopic}\nReply in: ${matchedLang}\n\n${message}`,
-        html: getContactEnquiryNotificationHtml({
-          name: enquiry.name,
-          email: enquiry.email,
-          phone: '',
-          subject: enquiry.subject,
-          message: enquiry.message,
-          submissionTime,
-          enquiryId: enquiry._id,
-        }),
-        replyTo: enquiry.email,
-      });
-    } catch (mailErr) {
-      console.warn('[Trust] Help admin email note:', mailErr.message);
-    }
-
-    return res.status(201).json({ ok: true, id: enquiry._id });
+    return res.status(duplicate ? 200 : 201).json({
+      ok: true,
+      id: enquiry._id,
+      referenceId: enquiry.referenceId,
+      duplicate,
+    });
   } catch (err) {
     console.error('[Trust] /submit error:', err.message);
     return res.status(500).json({ message: 'Unable to submit request.' });

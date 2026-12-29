@@ -14,6 +14,22 @@ const biodataSchema = new mongoose.Schema(
       default: false,
       index: true,
     },
+    isDeleted: {
+      type: Boolean,
+      default: false,
+    },
+    isBlocked: {
+      type: Boolean,
+      default: false,
+    },
+    status: {
+      type: String,
+      trim: true,
+    },
+    visibility: {
+      type: String,
+      trim: true,
+    },
     shortId: {
       type: String,
       unique: true,
@@ -42,10 +58,14 @@ const biodataSchema = new mongoose.Schema(
     personalInfo: {
       fullName: { type: String, required: true, trim: true },
       dob: String,
+      gender: String,
+      lookingFor: String,
       height: String,
       weight: String,
+      bloodGroup: String,
       maritalStatus: String,
       city: String,
+      district: String,
       state: String,
       religion: String,
       caste: String,
@@ -53,7 +73,21 @@ const biodataSchema = new mongoose.Schema(
       zodiac: String,
       complexion: String,
       motherTongue: String,
+      disability: String,
+      profileCreatedBy: String,
+      manglikStatus: String,
+      dietPreference: String,
+      smoking: String,
+      drinking: String,
       languagesKnown: [String],
+    },
+    location: {
+      countryCode: { type: String, default: 'IN' },
+      stateCode: { type: String, trim: true, index: true },
+      stateName: { type: String, trim: true },
+      districtCode: { type: String, trim: true, index: true },
+      districtName: { type: String, trim: true },
+      city: { type: String, trim: true },
     },
     educationInfo: {
       highestQualification: { type: String, required: true },
@@ -61,7 +95,10 @@ const biodataSchema = new mongoose.Schema(
       passingYear: String,
       additionalQualification: String,
       occupation: String,
+      occupationType: String,
+      employmentType: String,
       employer: String,
+      workLocation: String,
       annualIncome: String,
       careerDescription: String,
     },
@@ -73,6 +110,7 @@ const biodataSchema = new mongoose.Schema(
       nativePlace: String,
       familyType: String,
       familyStatus: String,
+      familyIncome: String,
       siblings: [
         {
           name: String,
@@ -90,6 +128,10 @@ const biodataSchema = new mongoose.Schema(
       bio: String,
       aboutMe: String,
       partnerExpectations: String,
+      preferredAgeMin: String,
+      preferredAgeMax: String,
+      preferredReligion: String,
+      preferredCaste: String,
       preferredLocation: String,
       preferredEducation: [String],
       preferredProfession: [String],
@@ -103,9 +145,11 @@ const biodataSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Compound indexes for the two queries used in the app
+// Compound indexes for the queries used in the app
 biodataSchema.index({ userId: 1, createdAt: -1 });
 biodataSchema.index({ isPublic: 1, createdAt: -1 });
+biodataSchema.index({ isPublic: 1, updatedAt: -1 });
+biodataSchema.index({ isPublic: 1, 'location.stateCode': 1, 'location.districtCode': 1 });
 
 // Text index for search functionality
 biodataSchema.index({
@@ -117,9 +161,9 @@ biodataSchema.index({
   'educationInfo.occupation': 'text',
 });
 
-// Pre-save hook: generate guaranteed unique shortId with collision verification
-biodataSchema.pre('save', async function (next) {
-  if (this.shortId) return next();
+// Pre-save hook: generate guaranteed unique shortId with collision verification (Mongoose 9 async style)
+biodataSchema.pre('save', async function () {
+  if (this.shortId) return;
 
   // Primary preference: first 8 hex characters of document _id
   let candidate = this._id ? this._id.toString().substring(0, 8).toLowerCase() : null;
@@ -127,7 +171,7 @@ biodataSchema.pre('save', async function (next) {
     const existing = await this.constructor.findOne({ shortId: candidate, _id: { $ne: this._id } });
     if (!existing) {
       this.shortId = candidate;
-      return next();
+      return;
     }
   }
 
@@ -141,7 +185,6 @@ biodataSchema.pre('save', async function (next) {
       this.shortId = candidate;
     }
   }
-  next();
 });
 
 module.exports = mongoose.model('Biodata', biodataSchema);

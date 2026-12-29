@@ -1,9 +1,10 @@
 const express = require('express');
+const jwt = require('jsonwebtoken');
 const { z } = require('zod');
 const rateLimit = require('express-rate-limit');
-const ContactEnquiry = require('../models/ContactEnquiry');
-const { sendEmail, getContactEnquiryNotificationHtml } = require('../utils/sendEmail');
+const User = require('../models/User');
 const { verifyAndConsumeOtp } = require('./trust');
+const { createAndNotifyEnquiry } = require('../services/contactService');
 
 const router = express.Router();
 
@@ -18,7 +19,7 @@ const contactLimiter = rateLimit({
   },
 });
 
-// ── Validation schema ────────────────────────────────────────────────────────
+// ── Validation schema (matches frontend exactly: min 10, max 1500) ───────────
 const contactSchema = z.object({
   name: z
     .string({ required_error: 'Full name is required' })
@@ -34,32 +35,55 @@ const contactSchema = z.object({
     .string()
     .trim()
     .max(25, 'Phone number cannot exceed 25 characters')
+    .refine(
+      (val) => !val || /^\+?[\d\s\-()]{7,15}$/.test(val),
+      'Please enter a valid phone number'
+    )
     .optional()
     .or(z.literal('')),
-  subject: z
-    .string({ required_error: 'Subject is required' })
-    .trim()
-    .min(2, 'Subject is required')
-    .max(150, 'Subject cannot exceed 150 characters'),
+  topic: z.string().trim().max(80).optional(),
+  subject: z.string().trim().max(150).optional(),
+  preferredLanguage: z.enum(['Hindi', 'English', 'Hinglish']).optional(),
   message: z
     .string({ required_error: 'Message is required' })
     .trim()
     .min(10, 'Message must be at least 10 characters')
-    .max(3000, 'Message cannot exceed 3000 characters'),
-  verificationId: z
-    .string({ required_error: 'Email verification is required' })
-    .trim()
-    .min(1, 'Email verification is required'),
-  code: z
-    .string({ required_error: '6-digit verification code is required' })
-    .trim()
-    .regex(/^\d{6}$/, 'Verification code must be 6 digits'),
+    .max(1500, 'Message cannot exceed 1500 characters'),
+  source: z.enum(['Contact Page', 'Floating Help Widget']).optional(),
+  // Required for guest users, unverified accounts, or email changes.
+  // Never bypassed by client-provided flags.
+  verificationId: z.string().trim().optional().or(z.literal('')),
+  code: z.string().trim().optional().or(z.literal('')),
   // Honeypot fields for anti-spam bots
   website: z.string().optional(),
   honeypot: z.string().optional(),
 });
 
-// ── POST /api/contact ─ Submit contact enquiry (OTP verified) ───────────────
+/**
+ * Optionally resolves an authenticated user strictly from server-verified JWT + MongoDB.
+ * Returns null for guests or invalid/expired tokens without failing the request.
+ */
+async function tryResolveAuthenticatedUser(req) {
+  let token;
+  if (req.cookies && req.cookies.token) {
+    token = req.cookies.token;
+  } else if (req.headers.authorization?.startsWith('Bearer ')) {
+    token = req.headers.authorization.split(' ')[1];
+  }
+  if (!token || !process.env.JWT_SECRET) return null;
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    if (!decoded?.id) return null;
+    const user = await User.findById(decoded.id).select('_id email emailVerified isDisabled');
+    if (!user || user.isDisabled) return null;
+    return user;
+  } catch {
+    return null;
+  }
+}
+
+// ── POST /api/contact ─ Submit contact enquiry (server-verified email or OTP) ──
 router.post('/', contactLimiter, async (req, res) => {
   try {
     const parseResult = contactSchema.safeParse(req.body);
@@ -67,114 +91,100 @@ router.post('/', contactLimiter, async (req, res) => {
     if (!parseResult.success) {
       const issues = parseResult.error.issues || parseResult.error.errors || [];
       const errorMsg = issues[0]?.message || 'Invalid form submission';
-      const fieldErrors = typeof parseResult.error.flatten === 'function' ? parseResult.error.flatten().fieldErrors : {};
+      const fieldErrors =
+        typeof parseResult.error.flatten === 'function' ? parseResult.error.flatten().fieldErrors : {};
       return res.status(400).json({ message: errorMsg, errors: fieldErrors });
     }
 
-    const { name, email, phone, subject, message, verificationId, code, website, honeypot } = parseResult.data;
+    const {
+      name,
+      email,
+      phone,
+      topic,
+      subject,
+      preferredLanguage,
+      message,
+      source,
+      verificationId,
+      code,
+      website,
+      honeypot,
+    } = parseResult.data;
+
+    // Require at least one of topic or subject
+    const chosenTopic = (topic || subject || '').trim();
+    if (!chosenTopic || chosenTopic.length < 2) {
+      return res.status(400).json({ message: 'Please select a help topic.' });
+    }
 
     // Spam honeypot detection: bots fill hidden inputs
     if (website || honeypot) {
       console.warn('[Contact] Honeypot triggered, silently dropping bot submission');
       return res.status(200).json({
         success: true,
+        ok: true,
         message: 'Thank you for reaching out. Your message has been received.',
       });
     }
 
     const normalizedEmail = email.toLowerCase().trim();
 
-    // Enforce server-side email OTP verification
-    const verification = await verifyAndConsumeOtp({
-      id: verificationId,
-      email: normalizedEmail,
-      mode: 'contact',
-      code,
-    });
-    if (!verification.ok) {
-      return res.status(verification.status).json({ message: verification.message });
+    // Server-side verified account check (never trust client flags)
+    const authUser = await tryResolveAuthenticatedUser(req);
+    const serverVerifiedSameEmail = Boolean(
+      authUser &&
+      authUser.emailVerified === true &&
+      String(authUser.email || '').trim().toLowerCase() === normalizedEmail
+    );
+
+    if (!serverVerifiedSameEmail) {
+      // Guest user, unverified account, or changed email => strict OTP verification required
+      if (!verificationId || !code || !/^\d{6}$/.test(code)) {
+        return res.status(400).json({
+          message: 'Email verification is required. Please enter the 6-digit code sent to your email.',
+        });
+      }
+      const verification = await verifyAndConsumeOtp({
+        id: verificationId,
+        email: normalizedEmail,
+        mode: 'contact',
+        code,
+      });
+      if (!verification.ok) {
+        return res.status(verification.status).json({ message: verification.message });
+      }
     }
 
-    // Prevent duplicate rapid submissions (same email, subject & message in last 60 seconds)
-    const recentDuplicate = await ContactEnquiry.findOne({
+    const { enquiry, duplicate, emailStatus } = await createAndNotifyEnquiry({
+      name,
       email: normalizedEmail,
-      subject: subject.trim(),
-      message: message.trim(),
-      createdAt: { $gte: new Date(Date.now() - 60 * 1000) },
+      phone,
+      topic: chosenTopic,
+      subject: (subject || chosenTopic).trim(),
+      preferredLanguage: preferredLanguage || 'English',
+      message,
+      emailVerified: true,
+      userId: authUser ? authUser._id : null,
+      source: source || 'Contact Page',
     });
 
-    if (recentDuplicate) {
-      return res.status(200).json({
-        success: true,
-        message: 'Your message has already been received. Our team will get back to you shortly.',
-        enquiryId: recentDuplicate._id,
-      });
-    }
-
-    // 1. Save valid enquiry in MongoDB FIRST
-    const enquiry = await ContactEnquiry.create({
-      name: name.trim(),
-      email: normalizedEmail,
-      phone: phone ? phone.trim() : '',
-      subject: subject.trim(),
-      message: message.trim(),
-      status: 'New',
-    });
-
-    // 2. Format submission timestamp in IST
-    const submissionTime =
-      new Date().toLocaleString('en-IN', {
-        timeZone: 'Asia/Kolkata',
-        dateStyle: 'medium',
-        timeStyle: 'short',
-      }) + ' IST';
-
-    // 3. Attempt to send notification email (does not block database success)
-    const adminEmailRecipient = process.env.ADMIN_NOTIFICATION_EMAIL || 'digitalyodha98@gmail.com';
-
-    try {
-      const html = getContactEnquiryNotificationHtml({
-        name: enquiry.name,
-        email: enquiry.email,
-        phone: enquiry.phone,
-        subject: enquiry.subject,
-        message: enquiry.message,
-        submissionTime,
-        enquiryId: enquiry._id,
-      });
-
-      const plainText =
-        `New Contact Enquiry on Aguaa\n\n` +
-        `From: ${enquiry.name} <${enquiry.email}>\n` +
-        `Phone: ${enquiry.phone || 'Not provided'}\n` +
-        `Subject: ${enquiry.subject}\n` +
-        `Time: ${submissionTime}\n` +
-        `Enquiry ID: ${enquiry._id}\n\n` +
-        `Message:\n${enquiry.message}\n`;
-
-      await sendEmail({
-        email: adminEmailRecipient,
-        subject: `[Aguaa Contact] ${enquiry.subject} — ${enquiry.name}`,
-        message: plainText,
-        html,
-        replyTo: enquiry.email,
-      });
-
-      console.log(`[Contact] Notification email sent to ${adminEmailRecipient} for enquiry ${enquiry._id}`);
-    } catch (emailErr) {
-      // Graceful error logging: do not expose credentials or fail request
-      console.error('[Contact] Notification email delivery note (enquiry safely saved):', emailErr.message);
-    }
-
-    // 4. Return success once saved
-    return res.status(201).json({
+    return res.status(duplicate ? 200 : 201).json({
       success: true,
-      message: 'Thank you for contacting us. Your message has been received.',
+      ok: true,
+      duplicate,
+      message: duplicate
+        ? 'Your message has already been received. Our team will reply by email soon.'
+        : 'Thank you for contacting us. Your message has been received.',
       enquiryId: enquiry._id,
+      referenceId: enquiry.referenceId || String(enquiry._id).slice(-8).toUpperCase(),
+      emailVerified: true,
+      emailStatus,
     });
   } catch (err) {
     console.error('[Contact] Submission error:', err.message);
-    return res.status(500).json({ message: 'Failed to process contact enquiry. Please try again later.' });
+    return res.status(500).json({
+      message: 'Failed to process contact enquiry. Please try again later.',
+    });
   }
 });
 

@@ -537,7 +537,7 @@ async function seedStarterBlogs(BlogModel, { defaultStatus = 'published' } = {})
           publishedAt: defaultStatus === 'published' ? item.publishedAt : null,
         },
       },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: 'after' }
     );
     inserted.push(doc);
   }

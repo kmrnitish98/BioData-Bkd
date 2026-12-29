@@ -1,22 +1,15 @@
 import { after, before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
 import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { createRequire } from 'node:module';
+import { startIsolatedTestDb } from './helpers/testDb.mjs';
 
 const require = createRequire(import.meta.url);
-const MONGOD_PATH = 'C:\\Program Files\\MongoDB\\Server\\8.0\\bin\\mongod.exe';
-const TEST_PORT_DB = 27020;
-const MONGO_URI = `mongodb://127.0.0.1:${TEST_PORT_DB}/aguaa_backend_unit_test`;
 
-let mongodProc = null;
+let testDb = null;
 let server = null;
 let baseUrl = '';
-let dbDir = '';
 let sinkFile = '';
-let mongoose = null;
 
 function extractOtp(email) {
   const lines = fs.readFileSync(sinkFile, 'utf8').trim().split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l));
@@ -31,26 +24,9 @@ function extractOtp(email) {
 
 describe('AGUAA Backend API Integration Suite (Isolated Local DB)', () => {
   before(async () => {
-    const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), 'aguaa-be-test-'));
-    dbDir = path.join(tmpBase, 'db');
-    sinkFile = path.join(tmpBase, 'email-sink.jsonl');
-    fs.mkdirSync(dbDir, { recursive: true });
-    fs.writeFileSync(sinkFile, '');
-
-    process.env.NODE_ENV = 'development';
-    process.env.MONGO_URI = MONGO_URI;
     process.env.JWT_SECRET = 'aguaa_backend_test_secret_12345';
-    process.env.EMAIL_TEST_SINK_FILE = sinkFile;
-
-    mongodProc = spawn(MONGOD_PATH, ['--dbpath', dbDir, '--port', String(TEST_PORT_DB), '--bind_ip', '127.0.0.1', '--quiet'], {
-      stdio: 'ignore',
-    });
-    await new Promise((r) => setTimeout(r, 1800));
-
-    mongoose = require('mongoose');
-    const connectDB = require('../src/config/db');
-    await connectDB();
-    await mongoose.connection.dropDatabase();
+    testDb = await startIsolatedTestDb('api');
+    sinkFile = testDb.sinkFile;
 
     const app = require('../src/app');
     await new Promise((resolve) => {
@@ -63,14 +39,7 @@ describe('AGUAA Backend API Integration Suite (Isolated Local DB)', () => {
   });
 
   after(async () => {
-    if (server) await new Promise((r) => server.close(r));
-    if (mongoose) await mongoose.disconnect();
-    if (mongodProc?.pid) {
-      spawn('taskkill', ['/pid', String(mongodProc.pid), '/f', '/t'], { stdio: 'ignore' });
-    }
-    if (dbDir) {
-      setTimeout(() => fs.rmSync(path.dirname(dbDir), { recursive: true, force: true }), 500);
-    }
+    if (testDb) await testDb.stop(server);
   });
 
   it('health check returns ok', async () => {
@@ -129,6 +98,7 @@ describe('AGUAA Backend API Integration Suite (Isolated Local DB)', () => {
         educationInfo: { highestQualification: 'B.Tech', occupation: 'Engineer' },
         familyInfo: { fatherName: 'Rajesh Verma', nativePlace: 'Patna' },
         preferences: { aboutMe: 'Grounded and family-oriented.', contactName: 'Rajesh Verma', contactPhone: '9876501010' },
+        photoURL: 'https://res.cloudinary.com/demo/image/upload/sample.jpg',
         templateId: 'royal-gold',
       }),
     });

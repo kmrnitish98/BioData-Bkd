@@ -16,7 +16,11 @@ router.delete('/categories/:id', controller.adminDeleteCategory);
 router.post('/upload-image', (req, res, next) => {
   upload.single('image')(req, res, (err) => {
     if (err) {
-      return res.status(400).json({ message: err.message || 'Image upload failed' });
+      const msg =
+        err.code === 'LIMIT_FILE_SIZE'
+          ? 'Image must be 5 MB or smaller.'
+          : err.message || 'Image upload failed';
+      return res.status(400).json({ message: msg });
     }
     return next();
   });

@@ -167,6 +167,7 @@ router.post("/signup", async (req, res) => {
         mobile: user.mobile,
         avatar: user.avatar,
         role: user.role,
+        emailVerified: Boolean(user.emailVerified),
       },
     });
   } catch (err) {
@@ -227,6 +228,7 @@ router.post("/login", loginLimiter, async (req, res) => {
         mobile: user.mobile,
         avatar: user.avatar,
         role: user.role,
+        emailVerified: Boolean(user.emailVerified),
       },
     });
   } catch (err) {
@@ -311,6 +313,7 @@ router.post("/google", async (req, res) => {
         mobile: user.mobile,
         avatar: user.avatar,
         role: user.role,
+        emailVerified: Boolean(user.emailVerified),
       },
     });
   } catch (err) {
@@ -341,6 +344,7 @@ router.get("/me", require("../middleware/auth").protect, (req, res) => {
       mobile: u.mobile,
       avatar: u.avatar,
       role: u.role,
+      emailVerified: Boolean(u.emailVerified),
     },
   });
 });

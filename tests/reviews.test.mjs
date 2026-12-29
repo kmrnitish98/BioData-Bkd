@@ -1,22 +1,15 @@
 import { after, before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
 import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { createRequire } from 'node:module';
+import { startIsolatedTestDb } from './helpers/testDb.mjs';
 
 const require = createRequire(import.meta.url);
-const MONGOD_PATH = 'C:\\Program Files\\MongoDB\\Server\\8.0\\bin\\mongod.exe';
-const TEST_PORT_DB = 27023;
-const MONGO_URI = `mongodb://127.0.0.1:${TEST_PORT_DB}/aguaa_reviews_unit_test`;
 
-let mongodProc = null;
+let testDb = null;
 let server = null;
 let baseUrl = '';
-let dbDir = '';
 let sinkFile = '';
-let mongoose = null;
 
 function extractOtp(email) {
   const lines = fs
@@ -36,28 +29,9 @@ function extractOtp(email) {
 
 describe('Complete Review Moderation, Privacy & Retirement Suite (Isolated Local DB)', () => {
   before(async () => {
-    const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), 'aguaa-rev-test-'));
-    dbDir = path.join(tmpBase, 'db');
-    sinkFile = path.join(tmpBase, 'email-sink.jsonl');
-    fs.mkdirSync(dbDir, { recursive: true });
-    fs.writeFileSync(sinkFile, '');
-
-    process.env.NODE_ENV = 'development';
-    process.env.MONGO_URI = MONGO_URI;
     process.env.JWT_SECRET = 'aguaa_review_test_secret_12345';
-    process.env.EMAIL_TEST_SINK_FILE = sinkFile;
-
-    mongodProc = spawn(
-      MONGOD_PATH,
-      ['--dbpath', dbDir, '--port', String(TEST_PORT_DB), '--bind_ip', '127.0.0.1', '--wiredTigerCacheSizeGB', '0.25', '--quiet'],
-      { stdio: 'ignore' }
-    );
-    await new Promise((r) => setTimeout(r, 2200));
-
-    mongoose = require('mongoose');
-    const connectDB = require('../src/config/db');
-    await connectDB();
-    await mongoose.connection.dropDatabase();
+    testDb = await startIsolatedTestDb('reviews');
+    sinkFile = testDb.sinkFile;
 
     const app = require('../src/app');
     await new Promise((resolve) => {
@@ -70,16 +44,7 @@ describe('Complete Review Moderation, Privacy & Retirement Suite (Isolated Local
   });
 
   after(async () => {
-    if (server) await new Promise((r) => server.close(r));
-    if (mongoose) await mongoose.disconnect();
-    if (mongodProc?.pid) {
-      spawn('taskkill', ['/pid', String(mongodProc.pid), '/f', '/t'], { stdio: 'ignore' });
-    }
-    if (dbDir) {
-      setTimeout(() => {
-        try { fs.rmSync(path.dirname(dbDir), { recursive: true, force: true }); } catch { /* ignore */ }
-      }, 600);
-    }
+    if (testDb) await testDb.stop(server);
   });
 
   it('covers OTP verification, expired/invalid OTP, pending default, admin auth, moderation lifecycle, sample retirement, and 15-cap priority', async () => {

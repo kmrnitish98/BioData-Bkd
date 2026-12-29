@@ -2,6 +2,13 @@ const mongoose = require('mongoose');
 
 const contactEnquirySchema = new mongoose.Schema(
   {
+    referenceId: {
+      type: String,
+      trim: true,
+      maxlength: [24, 'Reference ID cannot exceed 24 characters'],
+      index: true,
+      sparse: true,
+    },
     name: {
       type: String,
       required: [true, 'Name is required'],
@@ -23,6 +30,12 @@ const contactEnquirySchema = new mongoose.Schema(
       maxlength: [25, 'Phone number cannot exceed 25 characters'],
       default: '',
     },
+    topic: {
+      type: String,
+      trim: true,
+      maxlength: [80, 'Topic cannot exceed 80 characters'],
+      default: 'Other',
+    },
     subject: {
       type: String,
       required: [true, 'Subject is required'],
@@ -30,12 +43,37 @@ const contactEnquirySchema = new mongoose.Schema(
       minlength: [2, 'Subject must be at least 2 characters'],
       maxlength: [150, 'Subject cannot exceed 150 characters'],
     },
+    preferredLanguage: {
+      type: String,
+      enum: {
+        values: ['Hindi', 'English', 'Hinglish'],
+        message: 'Preferred language must be Hindi, English, or Hinglish',
+      },
+      default: 'English',
+    },
     message: {
       type: String,
       required: [true, 'Message is required'],
       trim: true,
       minlength: [10, 'Message must be at least 10 characters'],
       maxlength: [3000, 'Message cannot exceed 3000 characters'],
+    },
+    emailVerified: {
+      type: Boolean,
+      default: false,
+    },
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
+    },
+    source: {
+      type: String,
+      enum: {
+        values: ['Contact Page', 'Floating Help Widget', 'Legacy'],
+        message: 'Invalid enquiry source',
+      },
+      default: 'Contact Page',
     },
     status: {
       type: String,
@@ -53,14 +91,18 @@ const contactEnquirySchema = new mongoose.Schema(
 
 // Compound index for status filtering sorted by newest first
 contactEnquirySchema.index({ status: 1, createdAt: -1 });
+contactEnquirySchema.index({ source: 1, createdAt: -1 });
+contactEnquirySchema.index({ preferredLanguage: 1, createdAt: -1 });
 
 // Index for general newest-first sorting
 contactEnquirySchema.index({ createdAt: -1 });
 
 // Text index for fast multi-field search
 contactEnquirySchema.index({
+  referenceId: 'text',
   name: 'text',
   email: 'text',
+  topic: 'text',
   subject: 'text',
   message: 'text',
 });

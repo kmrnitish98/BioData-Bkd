@@ -230,6 +230,7 @@ router.get('/enquiries', async (req, res) => {
     const skip   = (page - 1) * limit;
     const search = req.query.search?.trim() || '';
     const status = req.query.status?.trim() || 'All';
+    const source = req.query.source?.trim() || 'All';
 
     const filter = {};
 
@@ -237,13 +238,21 @@ router.get('/enquiries', async (req, res) => {
       filter.status = status;
     }
 
+    if (source && source !== 'All') {
+      filter.source = source;
+    }
+
     if (search) {
       const safeSearch = escapeRegex(search);
       filter.$or = [
-        { name:    { $regex: safeSearch, $options: 'i' } },
-        { email:   { $regex: safeSearch, $options: 'i' } },
-        { subject: { $regex: safeSearch, $options: 'i' } },
-        { message: { $regex: safeSearch, $options: 'i' } },
+        { referenceId:       { $regex: safeSearch, $options: 'i' } },
+        { name:              { $regex: safeSearch, $options: 'i' } },
+        { email:             { $regex: safeSearch, $options: 'i' } },
+        { topic:             { $regex: safeSearch, $options: 'i' } },
+        { subject:           { $regex: safeSearch, $options: 'i' } },
+        { preferredLanguage: { $regex: safeSearch, $options: 'i' } },
+        { source:            { $regex: safeSearch, $options: 'i' } },
+        { message:           { $regex: safeSearch, $options: 'i' } },
       ];
     }
 
@@ -310,7 +319,7 @@ router.patch('/enquiries/:id/status', async (req, res) => {
     const enquiry = await ContactEnquiry.findByIdAndUpdate(
       req.params.id,
       { $set: { status } },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
 
     if (!enquiry) {

@@ -221,7 +221,7 @@ async function adminUpdateCategory(req, res, next) {
     const category = await BlogCategory.findByIdAndUpdate(
       req.params.id,
       { $set: updates },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     ).lean();
     if (!category) return res.status(404).json({ message: 'Category not found' });
     return res.json({ category });
